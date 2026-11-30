@@ -309,6 +309,15 @@ próprio artefato).
   `company-docs`; SQL em `supabase/aplicadas/` do site (fora de `migrations/`, já registrado no banco). Os 26 ocupantes da
   CMOC (dados pessoais) entraram direto, fora do Git. Contrato CMOC: 19 aptos assinados + aditivos = 21 na My Place
   (`corporate/contract.ts`). Histórico da CEMIG jul–out/2026 carregado das análises do OneDrive (CHEZ TOI › CMOC › My Place › CEMIG).
+  **Arthur no site (27–30/11/2026):** PR #11 (`admin/ajustes-27-11`: cores por etapa, chegada salva pelo botão) e PR #14
+  (página Hoje, Pagamentos, Caução por cores, saída por apartamento, fuso de São Paulo, check-in pela chegada,
+  aniversários) na `main` do site (merge `5c106fe8`, 30/11). Os 2 commits de 29/11 da `admin/ajustes-29-11` (guia de
+  skills, plano do PDF de vistoria, `.gitignore`) ficaram fora. Na produção, com o ok do Daniel (30/11): migrações
+  `apartment_arrivals.responsible` e aniversário apagado junto com o cliente (`student_birthdays` ON DELETE CASCADE), e as
+  funções `student-panel-auth` e `sync-arrival-calendar` publicadas pelo CLI a partir da `main` do site
+  (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
+  raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
+  GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
