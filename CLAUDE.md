@@ -309,6 +309,12 @@ próprio artefato).
   `company-docs`; SQL em `supabase/aplicadas/` do site (fora de `migrations/`, já registrado no banco). Os 26 ocupantes da
   CMOC (dados pessoais) entraram direto, fora do Git. Contrato CMOC: 19 aptos assinados + aditivos = 21 na My Place
   (`corporate/contract.ts`). Histórico da CEMIG jul–out/2026 carregado das análises do OneDrive (CHEZ TOI › CMOC › My Place › CEMIG).
+  **CMOC, 01/12/2026 (Daniel):** o limite de 30 pessoas é só da My Place (o Cláudio Manoel fica fora dele); o 35 (uso
+  temporário de quem mora no 73 enquanto ele é consertado) e a loja 07 (cozinha de apoio) não contam nos 21 aptos
+  (`CMOC_OUTSIDE_CONTRACT`). O "Apartamento Bradely" não é nosso (o Bradley aluga à parte para a equipe da matriz):
+  apagado da produção com os 2 ocupantes, com o ok do Daniel. O antigo morador do 36 saiu em 11/11 (estava duplicado).
+  Lista da CMOC de 01/12: 21 na My Place, 2 no Cláudio Manoel; 3 pessoas a confirmar e 2 "new employee" ainda sem
+  quarto (nomes só no banco, fora do Git).
   **Arthur no site (27–30/11/2026):** PR #11 (`admin/ajustes-27-11`: cores por etapa, chegada salva pelo botão) e PR #14
   (página Hoje, Pagamentos, Caução por cores, saída por apartamento, fuso de São Paulo, check-in pela chegada,
   aniversários) na `main` do site (merge `5c106fe8`, 30/11). Os 2 commits de 29/11 da `admin/ajustes-29-11` (guia de
