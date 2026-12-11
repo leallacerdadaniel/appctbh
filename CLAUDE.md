@@ -356,6 +356,13 @@ próprio artefato).
   para leitura, "Peça a um admin") está na branch `contratos/d4sign-equipe` do site (commit `eb910ed5`),
   publicada pelo Daniel no GitHub e no Lovable em 11/12/2026.
   A `main` local do site ficou atrás do GitHub (sem login no terminal): branch nova sai da última branch já mergeada.
+  **Depois do primeiro teste (11/12/2026, o envio funcionou):** o Daniel pediu partes do contrato puxadas do contrato,
+  a Chez Toi sempre com as mesmas 2 partes e 2 testemunhas (no lugar do grupo do D4Sign, que não puxava), estudante
+  marcado como estrangeiro e documento com foto para estudante e proprietário. Branch `contratos/d4sign-partes` do site
+  (commit `5262f5db`, sem push): `generated_documents.signers`, `d4sign_settings.team_signers` (nomes e e-mails só no
+  banco), testemunha = `act` 5, `docauth` 1. SQL `supabase/aplicadas/2026-12-11_d4sign_partes_e_testemunhas.sql`
+  **ainda não aplicado** (aplicar antes de publicar as funções: a função nova grava `doc_auth`). Logo e remetente dos
+  e-mails: no D4Sign, por cofre (Opções do cofre › Editar logomarca ou remetente); não há campo na API.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
