@@ -330,10 +330,13 @@ próprio artefato).
   (`d4sign-webhook`) traz assinou / e-mail não entregue / cancelado / finalizado; finalizado anexa o PDF ao aluguel
   (`rental_contracts`) e passa o Acompanhamento para "Contrato assinado". Tela `/admin/documents/assinaturas` e aviso na
   Visão geral. A documentação do D4Sign fala em **10 chamadas por hora**: o envio anda em passos com fila
-  (`d4sign_reserve_call`, pg_cron `d4sign-tick` a cada 10 min). **Ainda não está no ar:** faltam os segredos
-  `D4SIGN_TOKEN_API` e `D4SIGN_CRYPT_KEY` (o Daniel põe no Supabase; nunca pelo chat), a migração
-  `20261211120000_d4sign_assinaturas.sql` na produção e as funções `d4sign` e `d4sign-webhook` (com o ok do Daniel), e o
-  PR. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no documento.
+  (`d4sign_reserve_call`, pg_cron `d4sign-tick` a cada 10 min). **Na produção desde 11/12/2026, com o ok do Daniel:**
+  os segredos `D4SIGN_TOKEN_API` e `D4SIGN_CRYPT_KEY` (o Daniel pôs; nunca pelo chat), o banco
+  (`supabase/aplicadas/2026-12-11_d4sign_assinaturas.sql` do site, migration `d4sign_assinaturas`) e as funções `d4sign`
+  e `d4sign-webhook`, publicadas pelo CLI; o pg_cron já chama a função (conferido, sem gastar chamada do D4Sign). **Falta
+  o site:** push da branch (commits `bb425e0d` e `5cbde7d4`), PR e Lovable; depois escolher cofre e grupo em Assinaturas
+  e o primeiro envio de teste. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no
+  documento. A pasta `supabase/.temp/` (o CLI grava lá) entrou no `.gitignore` da branch.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
