@@ -338,9 +338,12 @@ próprio artefato).
   (a rota `documents/assinaturas` aparece no JavaScript do site no ar). Falta escolher o cofre e o grupo em Assinaturas e
   fazer o primeiro envio de teste. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no
   documento. A pasta `supabase/.temp/` (o CLI grava lá) entrou no `.gitignore`.
-  **Descompasso com a equipe:** no mesmo dia (PR #28, `a353220c`, já na produção) os contratos gerados passaram a ser da
-  equipe (`is_staff`), mas a assinatura continua só admin (função `has_role admin`, leitura das tabelas só admin). Quem é
-  só da equipe vê o botão "Assinar", não vê o andamento e recebe "Forbidden" ao enviar.
+  **A equipe também assina** (11/12/2026, decisão do Daniel, porque no mesmo dia o PR #28 deu os contratos gerados à
+  equipe): admin e equipe (`is_staff`) enviam, acompanham, lembram e cancelam; só admin muda cofre, grupo, lembretes e
+  limite (a função recusa `options` e `save-settings`) e lê `d4sign_api_calls`. Na produção desde 11/12 (SQL
+  `supabase/aplicadas/2026-12-11_d4sign_equipe.sql` e a função `d4sign` publicada); a tela (cartão de configuração só
+  para leitura, "Peça a um admin") está na branch `contratos/d4sign-equipe` do site (commit `eb910ed5`), sem push.
+  A `main` local do site ficou atrás do GitHub (sem login no terminal): branch nova sai da última branch já mergeada.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
