@@ -362,7 +362,8 @@ próprio artefato).
   (commits `5262f5db` e `309e43b4`, sem push): `generated_documents.signers`, `d4sign_settings.team_signers` (nomes e
   e-mails só no banco), testemunha = `act` 5, `docauth` 1. **Na produção desde 11/12/2026, com o ok do Daniel:** o SQL
   `supabase/aplicadas/2026-12-11_d4sign_partes_e_testemunhas.sql`, as funções `d4sign` e `d4sign-webhook` e a lista
-  fixa (4 pessoas); a tela sai quando a branch for publicada no Lovable. Logo e remetente dos
+  fixa (4 pessoas); a tela também (o Daniel publicou a branch e o Lovable em 11/12, conferido no JavaScript do site).
+  Falta testar com um estudante se `docauth` e `foreign` funcionam juntos. Logo e remetente dos
   e-mails: no D4Sign, por cofre (Opções do cofre › Editar logomarca ou remetente); não há campo na API.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
