@@ -333,10 +333,14 @@ próprio artefato).
   (`d4sign_reserve_call`, pg_cron `d4sign-tick` a cada 10 min). **Na produção desde 11/12/2026, com o ok do Daniel:**
   os segredos `D4SIGN_TOKEN_API` e `D4SIGN_CRYPT_KEY` (o Daniel pôs; nunca pelo chat), o banco
   (`supabase/aplicadas/2026-12-11_d4sign_assinaturas.sql` do site, migration `d4sign_assinaturas`) e as funções `d4sign`
-  e `d4sign-webhook`, publicadas pelo CLI; o pg_cron já chama a função (conferido, sem gastar chamada do D4Sign). **Falta
-  o site:** push da branch (commits `bb425e0d` e `5cbde7d4`), PR e Lovable; depois escolher cofre e grupo em Assinaturas
-  e o primeiro envio de teste. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no
-  documento. A pasta `supabase/.temp/` (o CLI grava lá) entrou no `.gitignore` da branch.
+  e `d4sign-webhook`, publicadas pelo CLI; o pg_cron já chama a função (conferido, sem gastar chamada do D4Sign). **O site
+  também, desde 11/12/2026:** o Daniel fez push da branch (commits `bb425e0d` e `5cbde7d4`), o PR e publicou no Lovable
+  (a rota `documents/assinaturas` aparece no JavaScript do site no ar). Falta escolher o cofre e o grupo em Assinaturas e
+  fazer o primeiro envio de teste. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no
+  documento. A pasta `supabase/.temp/` (o CLI grava lá) entrou no `.gitignore`.
+  **Descompasso com a equipe:** no mesmo dia (PR #28, `a353220c`, já na produção) os contratos gerados passaram a ser da
+  equipe (`is_staff`), mas a assinatura continua só admin (função `has_role admin`, leitura das tabelas só admin). Quem é
+  só da equipe vê o botão "Assinar", não vê o andamento e recebe "Forbidden" ao enviar.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
