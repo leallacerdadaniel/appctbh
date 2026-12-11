@@ -315,6 +315,17 @@ próprio artefato).
   apagado da produção com os 2 ocupantes, com o ok do Daniel. O antigo morador do 36 saiu em 11/11 (estava duplicado).
   Lista da CMOC de 01/12: 21 na My Place, 2 no Cláudio Manoel; 3 pessoas a confirmar e 2 "new employee" ainda sem
   quarto (nomes só no banco, fora do Git).
+  **CMOC, 11/12/2026 (Daniel; branch `admin/cmoc-ajustes` do site, sem push):** o limite do contrato é de **30 aptos**
+  (não pessoas), com **1 pessoa por apto**. Como cobramos: com 21 aptos, a CMOC paga R$ 142.730 por mês, sendo R$ 82.800
+  direto à Hothel e R$ 59.930 à Chez Toi (a NF do mês); a Chez Toi paga condomínio e IPTU (R$ 1.180 por apto), luz e
+  lavagem do enxoval. O 302 do Cláudio Manoel é à parte (R$ 10.200 por fatura, luz incluída até R$ 350). **A luz da loja
+  07 nunca é da Chez Toi** (`paid_by = client`, fora das contas). O 16 e o 46 passam para a CMOC em 02/01/2027 e o 76 em
+  05/01 (e-mail à CMOC: 2 aptos em 02/01 e 1 em 05/01, sem dizer quais; `CMOC_UNITS_FROM`); até lá a luz deles é de
+  estudantes. O 51 e o 55 recebem quem mora no 72 e no 75 durante a reforma da laje (`CMOC_STAND_IN`). Nenhum apto teve
+  a luz cortada. As contas da CEMIG foram conferidas com o extrato do Inter (12/09 a 11/12) e corrigidas na produção com
+  o ok do Daniel (`supabase/aplicadas/2026-12-11_cmoc_contas_de_luz.sql` do site); contas que já deviam ter chegado e
+  não estão no site viram aviso (`missingBills.ts`, de outubro de 2026 em diante). A luz da sala (escritório) também
+  sai pela CEMIG no Inter e não é da CMOC.
   **Arthur no site (27–30/11/2026):** PR #11 (`admin/ajustes-27-11`: cores por etapa, chegada salva pelo botão) e PR #14
   (página Hoje, Pagamentos, Caução por cores, saída por apartamento, fuso de São Paulo, check-in pela chegada,
   aniversários) na `main` do site (merge `5c106fe8`, 30/11). Os 2 commits de 29/11 da `admin/ajustes-29-11` (guia de
