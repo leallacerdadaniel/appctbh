@@ -309,6 +309,23 @@ próprio artefato).
   `company-docs`; SQL em `supabase/aplicadas/` do site (fora de `migrations/`, já registrado no banco). Os 26 ocupantes da
   CMOC (dados pessoais) entraram direto, fora do Git. Contrato CMOC: 19 aptos assinados + aditivos = 21 na My Place
   (`corporate/contract.ts`). Histórico da CEMIG jul–out/2026 carregado das análises do OneDrive (CHEZ TOI › CMOC › My Place › CEMIG).
+  **CMOC, 01/12/2026 (Daniel):** o limite de 30 pessoas é só da My Place (o Cláudio Manoel fica fora dele); o 35 (uso
+  temporário de quem mora no 73 enquanto ele é consertado) e a loja 07 (cozinha de apoio) não contam nos 21 aptos
+  (`CMOC_OUTSIDE_CONTRACT`). O "Apartamento Bradely" não é nosso (o Bradley aluga à parte para a equipe da matriz):
+  apagado da produção com os 2 ocupantes, com o ok do Daniel. O antigo morador do 36 saiu em 11/11 (estava duplicado).
+  Lista da CMOC de 01/12: 21 na My Place, 2 no Cláudio Manoel; 3 pessoas a confirmar e 2 "new employee" ainda sem
+  quarto (nomes só no banco, fora do Git).
+  **CMOC, 11/12/2026 (Daniel; branch `admin/cmoc-ajustes` do site, sem push):** o limite do contrato é de **30 aptos**
+  (não pessoas), com **1 pessoa por apto**. Como cobramos: com 21 aptos, a CMOC paga R$ 142.730 por mês, sendo R$ 82.800
+  direto à Hothel e R$ 59.930 à Chez Toi (a NF do mês); a Chez Toi paga condomínio e IPTU (R$ 1.180 por apto), luz e
+  lavagem do enxoval. O 302 do Cláudio Manoel é à parte (R$ 10.200 por fatura, luz incluída até R$ 350). **A luz da loja
+  07 nunca é da Chez Toi** (`paid_by = client`, fora das contas). O 16 e o 46 passam para a CMOC em 02/01/2027 e o 76 em
+  05/01 (e-mail à CMOC: 2 aptos em 02/01 e 1 em 05/01, sem dizer quais; `CMOC_UNITS_FROM`); até lá a luz deles é de
+  estudantes. O 51 e o 55 recebem quem mora no 72 e no 75 durante a reforma da laje (`CMOC_STAND_IN`). Nenhum apto teve
+  a luz cortada. As contas da CEMIG foram conferidas com o extrato do Inter (12/09 a 11/12) e corrigidas na produção com
+  o ok do Daniel (`supabase/aplicadas/2026-12-11_cmoc_contas_de_luz.sql` do site); contas que já deviam ter chegado e
+  não estão no site viram aviso (`missingBills.ts`, de outubro de 2026 em diante). A luz da sala (escritório) também
+  sai pela CEMIG no Inter e não é da CMOC.
   **Arthur no site (27–30/11/2026):** PR #11 (`admin/ajustes-27-11`: cores por etapa, chegada salva pelo botão) e PR #14
   (página Hoje, Pagamentos, Caução por cores, saída por apartamento, fuso de São Paulo, check-in pela chegada,
   aniversários) na `main` do site (merge `5c106fe8`, 30/11). Os 2 commits de 29/11 da `admin/ajustes-29-11` (guia de
@@ -318,6 +335,55 @@ próprio artefato).
   (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
   raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
   GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
+- **Assinatura pelo D4Sign no site** (11/12/2026, pedido do Daniel; guia em `docs/d4sign.md` do site): branch
+  `contratos/d4sign` (worktree `../chez-toi-bh-d4sign`, sem upstream). Contrato com a conferência "pronto" vai para o D4Sign
+  pelo botão "Assinar" da lista de arquivos gerados (estudantes ou proprietário + o grupo da equipe no D4Sign); o webhook
+  (`d4sign-webhook`) traz assinou / e-mail não entregue / cancelado / finalizado; finalizado anexa o PDF ao aluguel
+  (`rental_contracts`) e passa o Acompanhamento para "Contrato assinado". Tela `/admin/documents/assinaturas` e aviso na
+  Visão geral. A documentação do D4Sign fala em **10 chamadas por hora**: o envio anda em passos com fila
+  (`d4sign_reserve_call`, pg_cron `d4sign-tick` a cada 10 min). **Na produção desde 11/12/2026, com o ok do Daniel:**
+  os segredos `D4SIGN_TOKEN_API` e `D4SIGN_CRYPT_KEY` (o Daniel pôs; nunca pelo chat), o banco
+  (`supabase/aplicadas/2026-12-11_d4sign_assinaturas.sql` do site, migration `d4sign_assinaturas`) e as funções `d4sign`
+  e `d4sign-webhook`, publicadas pelo CLI; o pg_cron já chama a função (conferido, sem gastar chamada do D4Sign). **O site
+  também, desde 11/12/2026:** o Daniel fez push da branch (commits `bb425e0d` e `5cbde7d4`), o PR e publicou no Lovable
+  (a rota `documents/assinaturas` aparece no JavaScript do site no ar). Falta escolher o cofre e o grupo em Assinaturas e
+  fazer o primeiro envio de teste. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no
+  documento. A pasta `supabase/.temp/` (o CLI grava lá) entrou no `.gitignore`.
+  **A equipe também assina** (11/12/2026, decisão do Daniel, porque no mesmo dia o PR #28 deu os contratos gerados à
+  equipe): admin e equipe (`is_staff`) enviam, acompanham, lembram e cancelam; só admin muda cofre, grupo, lembretes e
+  limite (a função recusa `options` e `save-settings`) e lê `d4sign_api_calls`. Na produção desde 11/12 (SQL
+  `supabase/aplicadas/2026-12-11_d4sign_equipe.sql` e a função `d4sign` publicada); a tela (cartão de configuração só
+  para leitura, "Peça a um admin") está na branch `contratos/d4sign-equipe` do site (commit `eb910ed5`),
+  publicada pelo Daniel no GitHub e no Lovable em 11/12/2026.
+  A `main` local do site ficou atrás do GitHub (sem login no terminal): branch nova sai da última branch já mergeada.
+  **Depois do primeiro teste (11/12/2026, o envio funcionou):** o Daniel pediu partes do contrato puxadas do contrato,
+  a Chez Toi sempre com as mesmas 2 partes e 2 testemunhas (no lugar do grupo do D4Sign, que não puxava), estudante
+  marcado como estrangeiro e documento com foto para estudante e proprietário. Branch `contratos/d4sign-partes` do site
+  (commits `5262f5db` e `309e43b4`, sem push): `generated_documents.signers`, `d4sign_settings.team_signers` (nomes e
+  e-mails só no banco), testemunha = `act` 5, `docauth` 1. **Na produção desde 11/12/2026, com o ok do Daniel:** o SQL
+  `supabase/aplicadas/2026-12-11_d4sign_partes_e_testemunhas.sql`, as funções `d4sign` e `d4sign-webhook` e a lista
+  fixa (4 pessoas); a tela também (o Daniel publicou a branch e o Lovable em 11/12, conferido no JavaScript do site).
+  Falta testar com um estudante se `docauth` e `foreign` funcionam juntos. Logo e remetente dos
+  e-mails: no D4Sign, por cofre (Opções do cofre › Editar logomarca ou remetente); não há campo na API.
+- **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
+  "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
+  `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
+  fica fora). Grupo "WhatsApp" no menu do admin v2: **Conversas** (`/admin/whatsapp`, por enquanto só exemplos do código,
+  até o parceiro da Meta (BSP) ligar o número), **Base de conhecimento** (`/admin/whatsapp/base`: respostas da casa e
+  ficha por apto com 12 assuntos sugeridos, "não se aplica", copiar de outro apto e a chave "IA ligada neste apto", que
+  escolhe os aptos do piloto; Wi-Fi, lixo e Perto de casa contam pelo que o app já tem) e **Modelos de mensagem**
+  (`/admin/whatsapp/modelos`: 5 modelos PT/FR/EN, situação na Meta, regras da Meta conferidas na edição). "Testar a IA"
+  conversa com um hóspede inventado e mostra a resposta, se passaria para a equipe, os itens usados e o custo. Função
+  `whatsapp-ia` (Claude Sonnet 5.5, esforço baixo, saída estruturada, `fallbacks: "default"` contra recusa por engano,
+  ficha em cache; só a equipe chama; cada chamada fica em `wa_ai_runs`), com a `ANTHROPIC_API_KEY` da produção. Pergunta
+  sobre BH a IA manda para o app (Charlotte, Explorer). **Na produção desde 11/12/2026, com o ok do Daniel:**
+  `supabase/aplicadas/2026-12-09_whatsapp_primeira_fase.sql` do site (7 tabelas `wa_*`; `wa_places_ready()`, que diz à
+  equipe quais aptos têm Perto de casa sem abrir `app_apartment_places`; 5 modelos; 6 respostas da casa copiadas do app,
+  marcadas para a equipe revisar) e a função publicada pelo CLI. Teste: resposta da base em francês por US$ 0,012 (grava
+  o cache) e emergência passada à equipe por US$ 0,0025 (cache lido). **As telas estão no ar desde
+  11/12/2026**: PR #32 do site (branch `whatsapp/primeira-fase`, merge `50c8aec3`), publicado pelo Lovable e conferido em
+  `housing.cheztoibh.com.br/admin/whatsapp/base` lendo a produção. Falta: o BSP (webhook, conversas de verdade, envio dos modelos), a equipe revisar as 6 respostas
+  e preencher a ficha do app dos aptos (em 09/12 nenhum apto alugado tinha Wi-Fi, lixo e portaria lá).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
@@ -366,3 +432,8 @@ próprio artefato).
 - Abrir um endereço do admin do site direto (recarregando a página) às vezes volta para a home: corrida antiga em
   `src/hooks/useRoles.tsx` do site (um render sem papéis depois que o login carrega, e o `AdminRoute` manda para `/`).
   Não é do painel do app; tentar de novo abre.
+- Tabela nova no `public` (site ou app) nasce com todos os direitos para `anon` e `authenticated`, padrão do Supabase,
+  inclusive `TRUNCATE`, que passa por cima do RLS. Na própria migration: `revoke all … from anon, authenticated, public`
+  e depois dar só o que as telas usam (visto em 11/12/2026 nas tabelas `wa_*`).
+- No Chrome novo, `scrollIntoView` devolve uma Promise: `useEffect(() => el.scrollIntoView())` sem chaves a entrega ao
+  React como limpeza e a tela quebra ("destroy is not a function"). Sempre com chaves.
