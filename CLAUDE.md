@@ -342,7 +342,8 @@ próprio artefato).
   equipe): admin e equipe (`is_staff`) enviam, acompanham, lembram e cancelam; só admin muda cofre, grupo, lembretes e
   limite (a função recusa `options` e `save-settings`) e lê `d4sign_api_calls`. Na produção desde 11/12 (SQL
   `supabase/aplicadas/2026-12-11_d4sign_equipe.sql` e a função `d4sign` publicada); a tela (cartão de configuração só
-  para leitura, "Peça a um admin") está na branch `contratos/d4sign-equipe` do site (commit `eb910ed5`), sem push.
+  para leitura, "Peça a um admin") está na branch `contratos/d4sign-equipe` do site (commit `eb910ed5`),
+  publicada pelo Daniel no GitHub e no Lovable em 11/12/2026.
   A `main` local do site ficou atrás do GitHub (sem login no terminal): branch nova sai da última branch já mergeada.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
