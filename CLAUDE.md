@@ -324,6 +324,25 @@ próprio artefato).
   (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
   raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
   GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
+- **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
+  "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
+  `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
+  fica fora). Grupo "WhatsApp" no menu do admin v2: **Conversas** (`/admin/whatsapp`, por enquanto só exemplos do código,
+  até o parceiro da Meta (BSP) ligar o número), **Base de conhecimento** (`/admin/whatsapp/base`: respostas da casa e
+  ficha por apto com 12 assuntos sugeridos, "não se aplica", copiar de outro apto e a chave "IA ligada neste apto", que
+  escolhe os aptos do piloto; Wi-Fi, lixo e Perto de casa contam pelo que o app já tem) e **Modelos de mensagem**
+  (`/admin/whatsapp/modelos`: 5 modelos PT/FR/EN, situação na Meta, regras da Meta conferidas na edição). "Testar a IA"
+  conversa com um hóspede inventado e mostra a resposta, se passaria para a equipe, os itens usados e o custo. Função
+  `whatsapp-ia` (Claude Sonnet 5.5, esforço baixo, saída estruturada, `fallbacks: "default"` contra recusa por engano,
+  ficha em cache; só a equipe chama; cada chamada fica em `wa_ai_runs`), com a `ANTHROPIC_API_KEY` da produção. Pergunta
+  sobre BH a IA manda para o app (Charlotte, Explorer). **Na produção desde 11/12/2026, com o ok do Daniel:**
+  `supabase/aplicadas/2026-12-09_whatsapp_primeira_fase.sql` do site (7 tabelas `wa_*`; `wa_places_ready()`, que diz à
+  equipe quais aptos têm Perto de casa sem abrir `app_apartment_places`; 5 modelos; 6 respostas da casa copiadas do app,
+  marcadas para a equipe revisar) e a função publicada pelo CLI. Teste: resposta da base em francês por US$ 0,012 (grava
+  o cache) e emergência passada à equipe por US$ 0,0025 (cache lido). As telas estão na branch `whatsapp/primeira-fase`
+  do site (worktree `chez-toi-bh-whatsapp`, commits `5ab0ce5c` e `e8e83fd5`), **sem push**: no site publicado só depois
+  do merge e do Lovable. Falta: o BSP (webhook, conversas de verdade, envio dos modelos), a equipe revisar as 6 respostas
+  e preencher a ficha do app dos aptos (em 09/12 nenhum apto alugado tinha Wi-Fi, lixo e portaria lá).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
@@ -372,3 +391,8 @@ próprio artefato).
 - Abrir um endereço do admin do site direto (recarregando a página) às vezes volta para a home: corrida antiga em
   `src/hooks/useRoles.tsx` do site (um render sem papéis depois que o login carrega, e o `AdminRoute` manda para `/`).
   Não é do painel do app; tentar de novo abre.
+- Tabela nova no `public` (site ou app) nasce com todos os direitos para `anon` e `authenticated`, padrão do Supabase,
+  inclusive `TRUNCATE`, que passa por cima do RLS. Na própria migration: `revoke all … from anon, authenticated, public`
+  e depois dar só o que as telas usam (visto em 11/12/2026 nas tabelas `wa_*`).
+- No Chrome novo, `scrollIntoView` devolve uma Promise: `useEffect(() => el.scrollIntoView())` sem chaves a entrega ao
+  React como limpeza e a tela quebra ("destroy is not a function"). Sempre com chaves.
