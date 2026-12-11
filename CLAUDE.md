@@ -324,6 +324,16 @@ próprio artefato).
   (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
   raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
   GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
+- **Assinatura pelo D4Sign no site** (11/12/2026, pedido do Daniel; guia em `docs/d4sign.md` do site): branch
+  `contratos/d4sign` (worktree `../chez-toi-bh-d4sign`, sem upstream). Contrato com a conferência "pronto" vai para o D4Sign
+  pelo botão "Assinar" da lista de arquivos gerados (estudantes ou proprietário + o grupo da equipe no D4Sign); o webhook
+  (`d4sign-webhook`) traz assinou / e-mail não entregue / cancelado / finalizado; finalizado anexa o PDF ao aluguel
+  (`rental_contracts`) e passa o Acompanhamento para "Contrato assinado". Tela `/admin/documents/assinaturas` e aviso na
+  Visão geral. A documentação do D4Sign fala em **10 chamadas por hora**: o envio anda em passos com fila
+  (`d4sign_reserve_call`, pg_cron `d4sign-tick` a cada 10 min). **Ainda não está no ar:** faltam os segredos
+  `D4SIGN_TOKEN_API` e `D4SIGN_CRYPT_KEY` (o Daniel põe no Supabase; nunca pelo chat), a migração
+  `20261211120000_d4sign_assinaturas.sql` na produção e as funções `d4sign` e `d4sign-webhook` (com o ok do Daniel), e o
+  PR. Não confirmado sem teste real: conversão do .docx pelo D4Sign e como o grupo aparece no documento.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
