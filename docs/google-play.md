@@ -118,9 +118,18 @@ Gráficos (nesta pasta):
 
 - Ícone 512 × 512: [google-play/icone-512.png](google-play/icone-512.png)
 - Gráfico de destaque 1024 × 500: [google-play/grafico-de-destaque-1024x500.png](google-play/grafico-de-destaque-1024x500.png)
-- Capturas de tela do celular: de 2 a 8, em pé (9:16). Tirar no Android com a **conta de demonstração**, nunca com
-  a conta de um aluno de verdade (endereço, Wi-Fi e códigos aparecem na tela). Sugestão: Accueil, Maison,
-  Charlotte, Explorer › Voyages, Comunidade.
+- Capturas de tela do celular, prontas (17/12/2026): 8 por língua, 1080 × 1920 (9:16), JPEG, na ordem em que sobem:
+  Accueil, Explorer, Voyage (Ouro Preto), Maison, Charlotte, Portugais, Communauté, Ménage.
+  - Francês, para a ficha fr-FR: [google-play/capturas/fr/](google-play/capturas/fr/)
+  - Inglês, para a ficha en-US: [google-play/capturas/en/](google-play/capturas/en/)
+  - Português (pt-BR): o app não tem telas em português; subir as em inglês.
+
+  Saíram da versão web do app com a **conta de demonstração** (Camille, dados fictícios do `appctbh`), nunca com a de
+  um aluno de verdade: endereço, Wi-Fi e códigos aparecem na tela (os códigos e a senha do Wi-Fi ficam escondidos).
+  A foto e o endereço do apê de teste são os de um apartamento da vitrine pública do site. Para refazer: o app web no
+  `appctbh` (`npx expo start --web --no-dev --minify` com `EXPO_PUBLIC_APP_API_URL` do dev), tela de 432 × 768 com
+  densidade 2,5, sessão e primeira abertura gravadas no `localStorage` (`ctbh.session` com `testAccount: true`,
+  `ctbh.lang`, regras, permissões, tour e ciência da Charlotte já vistos).
 
 Nome do app nas três línguas: `Chez Toi BH`.
 
