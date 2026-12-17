@@ -423,10 +423,13 @@ próprio artefato).
   Contas (09/11/2026): o site oficial é `housing.cheztoibh.com.br` (links de privacidade, exclusão e indicação apontam para lá).
   Apple: D-U-N-S obtido, inscrição como organização enviada pelo Apple ID da Chez Toi, em análise. Google Play: conta
   da organização CHEZ TOI BH criada na conta Google da Chez Toi (não na pessoal do Daniel); comerciante declarado e documento
-  enviado (09/11/2026, em análise); falta a verificação dos telefones.
+  enviado (09/11/2026, em análise); em 17/12/2026 o Daniel avisou que a conta da Play está toda certa (a da Apple
+  continua em análise). Guia do teste interno e da ficha da loja: `docs/google-play.md`.
   Expo/EAS (09/11/2026): projeto `@chez-toi-bh/chez-toi-bh` (organização `chez-toi-bh`, logado como `cheztoibh`), ID no
   `app.json` (`extra.eas.projectId`), `expo-updates` com canais `development`/`preview`/`production`, variável
-  `EXPO_PUBLIC_APP_API_URL` no EAS nos três ambientes (por enquanto o `appctbh`). Identificador do app decidido:
+  `EXPO_PUBLIC_APP_API_URL` no EAS: **development no `appctbh`; preview e production na produção**
+  (`miucfiiporxhvvbefonh`, desde 17/12/2026, com o ok do Daniel; são duas variáveis com o mesmo nome, uma por grupo de
+  ambientes: `env:set` numa delas não mexe na outra). Identificador do app decidido:
   `br.cheztoibh.app` (não muda depois do primeiro envio). Cuidado: `eas init` e `eas update:configure` reescrevem o
   `app.json` inteiro com a configuração calculada (duplicam o manifesto de privacidade); conferir o diff e manter só a
   mudança pretendida. O Metro precisa rodar fora do sandbox (terminal do usuário) para assinar o manifesto do Expo Go. O site foi verificado (09/11/2026): domínio `cheztoibh.com.br` no Search Console da conta Google da

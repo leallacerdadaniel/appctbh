@@ -49,7 +49,7 @@ então são públicas por natureza: visibilidade `plaintext` (ou `sensitive`), n
 
 | Variável | Obrigatória | Valor |
 |---|---|---|
-| `EXPO_PUBLIC_APP_API_URL` | sim | endereço da `app-api`. Desenvolvimento/preview: `https://gxhvhacqemdwwebsftcd.supabase.co/functions/v1/app-api` (appctbh, dados fictícios). Produção: o endereço do projeto do site quando as funções do app estiverem lá (decisão do Daniel) |
+| `EXPO_PUBLIC_APP_API_URL` | sim | endereço da `app-api`. development: `https://gxhvhacqemdwwebsftcd.supabase.co/functions/v1/app-api` (appctbh, dados fictícios). preview e production: `https://miucfiiporxhvvbefonh.supabase.co/functions/v1/app-api` (produção, desde 17/12/2026, com o ok do Daniel; os builds de teste interno leem dados reais) |
 | `EXPO_PUBLIC_REQUESTS_API_URL`, `EXPO_PUBLIC_HOUSE_API_URL`, `EXPO_PUBLIC_ASSISTANT_API_URL`, `EXPO_PUBLIC_EVENTS_API_URL`, `EXPO_PUBLIC_FEEDBACK_API_URL`, `EXPO_PUBLIC_COMMUNITY_API_URL` | não | só se alguma função não estiver ao lado da `app-api` (o app troca o último pedaço do endereço por `app-requests`, `app-house` etc.) |
 | `EXPO_PUBLIC_PHOTO_ENDPOINT` | não | função `place-photo`; sem ela o app usa a do site |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | para fotos de lugares | chave pública (anon/publishable) do projeto da `place-photo` |
