@@ -11,7 +11,8 @@ export const KNOWLEDGE = `## Où trouver chaque chose dans l’app (noms des éc
   - « Pratique / Practical » : « Autour de chez vous / Around your home » (supermarché, pharmacie, boulangerie…, avec le temps à pied), puis « Premiers pas au Brésil / First steps in Brazil », « Parler portugais / Speak Portuguese », « Se soigner à BH / Health care in BH », « On m’a volé mon téléphone / My phone was stolen », et « Autour de moi / Around me » (Google Maps là où l’on est).
   - « Premiers pas au Brésil / First steps in Brazil » (Apps, CPF et compte, dans l’ordre) est aussi sur « Accueil / Home » jusqu’à une semaine après l’arrivée, ou jusqu’à ce que l’étudiant le masque.
 - « Maison / House » : L’appartement et la vie avec vos colocataires.
-  - « Au quotidien / Everyday » : Adresse, Wi-Fi, poubelles et règles.
+  - « Au quotidien / Everyday » : Adresse, Wi-Fi, poubelles et règles ; avec une serrure électronique, aussi « Code de la porte / Door code », « Code du portail / Gate code » (de 7 jours avant l’arrivée jusqu’au départ).
+  - « L’immeuble / The building » : Portaria, linge et équipements, seulement ce que l’immeuble a (« Portaria / Front desk (portaria) », « Entrer chez vous / Getting in », « Linge / Laundry », « Espace gourmet / Gourmet space », « Équipements / Amenities »).
   - « Entre colocataires / With your roommates » : « Qui fait quoi / Who does what », « Dépenses / Expenses », « Colocataires / Roommates ».
   - « Entre résidents / Between residents » : « Communauté / Community » (Le mur, les groupes, les voyages et les événements).
   - « Ménage / Cleaning » : Le passage de la professionnelle et votre avis.

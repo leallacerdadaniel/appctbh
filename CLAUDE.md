@@ -283,6 +283,24 @@ próprio artefato).
   os colegas com parte nela (gatilho em `app_expense_shares`). Tudo vira aviso no sino e push para quem tem o app
   instalado, uma vez cada (`app_reminders_sent`). Testar outro dia: `select app_send_reminders('rent', date '2026-10-29')`
   numa transação desfeita. Rodar SQL grande pelo CLI: `npx supabase@latest db query --remote=<ref> -f arquivo.sql --yes`.
+- **Ficha do prédio** (17/12/2026, pedido do Daniel: "tem aptos que têm lavanderia no prédio, uns têm espaço gourmet ou não,
+  uns têm portaria online, outros presencial" e "no caso de a porta com fechadura eletrônica, temos que pôr o código").
+  Um lugar só: piscina, academia, sauna, varanda e ar vêm da vitrine do site (`apartments.amenities`, que antes ninguém
+  lia); o resto mora em `app_apartment_info.building_info`: `portaria {type h24|hours|remote|none, from, until, packages}`,
+  `access {door key|code, door_code, gate_code, how}`, `laundry {where apartment|building|both|none, how}`,
+  `gourmet_building` (reserva com o prédio; `gourmet` continua sendo a reserva pelo app, um ou outro) e `amenities`
+  (elevator, bbq, party_room, rooftop, bike, parking, coworking). A regra `app_building_info_ok` (CHECK) recusa o resto.
+  `app_home_for` manda `apartment.amenities` e **tira `door_code` e `gate_code` fora da janela da estadia** (7 dias antes
+  da entrada até a saída, data de BH). 033 no dev (aplicada, com dados no apto de teste: códigos 4821# e 1357);
+  `supabase/producao/009_ficha_do_predio.sql` **aplicada na produção em 17/12/2026, com o ok do Daniel** (as 5 fichas que
+  existiam passaram na regra). App: seção "L'immeuble" na Maison
+  (`src/app/apartment/building.tsx`, `src/lib/building.ts`, `src/components/building-ui.tsx`) e os códigos em "Au quotidien".
+  A Charlotte lê os campos novos nos dados do aluno (prompt e base atualizados; `app-assistant` publicada no dev e na
+  produção em 17/12). Site: branch `app/ficha-do-predio` (worktree `../chez-toi-bh-ficha`, commit `90136fc8`, sem push;
+  a `whatsapp-ia` dessa branch já foi publicada na produção pelo CLI em 17/12, com o ok do Daniel): tela Informações dos aptos com portaria, acesso,
+  roupa, gourmet em 3 opções, áreas comuns e a vitrine só para leitura; "completo" pede portaria (o tipo, não mais o
+  WhatsApp) e roupa. IA do WhatsApp: portaria, roupa e áreas comuns contam como "vem do app", e ar-condicionado sai
+  sozinho quando a vitrine não tem; **a IA do WhatsApp nunca recebe os códigos** (manda olhar no app ou passa à equipe).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
