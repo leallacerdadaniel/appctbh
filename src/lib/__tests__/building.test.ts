@@ -45,9 +45,46 @@ describe('toBuilding', () => {
       amenities: [],
       amenitiesHow: null,
       inApartment: [],
+      rules: null,
+      cleaning: null,
     });
     expect(hasBuilding(b)).toBe(false);
     expect(hasBuilding(toBuilding(null, undefined))).toBe(false);
+  });
+
+  it('reads the building rules: quiet hours across midnight, smoking place, guests', () => {
+    const b = toBuilding(
+      { rules: { smoking: 'balcony', quiet_from: '22:00', quiet_until: '08:00', guests: 'register', how: { fr: 'Déménagement en semaine' } } },
+      [],
+    );
+    expect(b.rules).toEqual({
+      smoking: 'balcony',
+      quietFrom: '22:00',
+      quietUntil: '08:00',
+      guests: 'register',
+      how: { fr: 'Déménagement en semaine', en: 'Déménagement en semaine' },
+    });
+    expect(hasBuilding(b)).toBe(true);
+  });
+
+  it('drops half or broken quiet hours and unknown words; nothing left is null', () => {
+    expect(toBuilding({ rules: { quiet_from: '22:00' } }, []).rules).toBeNull();
+    expect(toBuilding({ rules: { quiet_from: '22:00', quiet_until: '22:00', smoking: 'inside' } }, []).rules).toBeNull();
+    expect(toBuilding({ rules: { guests: 'free', quiet_from: '22h' } }, []).rules).toEqual({
+      smoking: null,
+      quietFrom: null,
+      quietUntil: null,
+      guests: 'free',
+      how: null,
+    });
+  });
+
+  it('reads how the cleaning works, apart from the building screen', () => {
+    const b = toBuilding({ cleaning: { products: 'provided', entry: 'portaria', how: { en: 'Clear the floor.' } } }, []);
+    expect(b.cleaning).toEqual({ products: 'provided', entry: 'portaria', how: { fr: 'Clear the floor.', en: 'Clear the floor.' } });
+    // Cleaning lives in Ménage: alone, it doesn't open L'immeuble.
+    expect(hasBuilding(b)).toBe(false);
+    expect(toBuilding({ cleaning: { entry: 'window' } }, []).cleaning).toBeNull();
   });
 
   it('keeps hours only for a desk with opening hours, and no WhatsApp without a desk', () => {

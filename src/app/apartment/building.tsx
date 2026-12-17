@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { Linking, StyleSheet } from 'react-native';
 
-import { AMENITY_ICON, CodeRow, usePortariaLabel } from '@/components/building-ui';
+import { AMENITY_ICON, BuildingRules, CodeRow, usePortariaLabel } from '@/components/building-ui';
 import { ListGroup, ListRow } from '@/components/list';
 import { requestHref } from '@/components/request-ui';
 import { Screen, Section } from '@/components/screen';
@@ -15,14 +15,15 @@ import { trackAction } from '@/lib/usage';
 
 /**
  * L'immeuble (Maison › L'immeuble, 2026-12-17): the front desk, how to get in (door and gate codes only during the
- * stay), where to wash clothes, the gourmet space and the shared spaces. Only what the team or the listing filled in.
+ * stay), the building's rules, where to wash clothes, the gourmet space and the shared spaces. Only what the team or
+ * the listing filled in.
  */
 export default function BuildingScreen() {
   const theme = useTheme();
   const toast = useToast();
   const { t, lang } = useI18n();
   const b = t.apartment.building;
-  const { portaria, access, laundry, gourmet, amenities, amenitiesHow, inApartment } = useHome().apartment.building;
+  const { portaria, access, rules, laundry, gourmet, amenities, amenitiesHow, inApartment } = useHome().apartment.building;
   const portariaLabel = usePortariaLabel(portaria);
 
   async function copy(code: string) {
@@ -74,6 +75,12 @@ export default function BuildingScreen() {
               <AppText>{access.how[lang]}</AppText>
             </Card>
           )}
+        </Section>
+      )}
+
+      {rules && (
+        <Section title={b.rules}>
+          <BuildingRules rules={rules} />
         </Section>
       )}
 

@@ -862,6 +862,19 @@ const fr = {
         ac: 'Climatisation',
         balcony: 'Balcon',
       },
+      // Building rules from the panel (2026-12-17); never smoking inside is a house rule.
+      rules: 'Règles de l’immeuble',
+      rulesHere: 'Dans votre immeuble',
+      smoking: {
+        street: 'Fumer : seulement dehors, hors de l’immeuble',
+        building: 'Fumer : seulement à l’endroit prévu par l’immeuble',
+        balcony: 'Fumer : sur le balcon, jamais à l’intérieur',
+      },
+      quiet: (from: string, until: string) => `Silence de ${from} à ${until}`,
+      guests: {
+        free: 'Vos invités entrent avec vous, sans inscription',
+        register: 'Inscrivez vos invités à l’avance (portaria ou appli de l’immeuble) : sinon, ils peuvent être refusés',
+      },
     },
     rules: {
       title: 'Règles',
@@ -938,6 +951,17 @@ const fr = {
       moreToSchedule: (n: number) =>
         n === 1 ? 'Et 1 autre, dont la date n’est pas encore fixée.' : `Et ${n} autres, dont la date n’est pas encore fixée.`,
       dateSoon: 'date à venir',
+      // How the cleaning works in this apartment, from the panel (2026-12-17).
+      howTitle: 'Comment ça se passe',
+      entry: {
+        key: 'La professionnelle a la clé : pas besoin d’être là',
+        someone_home: 'Quelqu’un doit être à la maison pour lui ouvrir',
+        portaria: 'Elle récupère la clé à la portaria',
+      },
+      products: {
+        provided: 'Les produits sont déjà dans l’appartement : rien à acheter',
+        residents: 'Les produits sont à vous : la liste est plus bas',
+      },
       suppliesTitle: 'Produits à avoir',
       suppliesProduct: 'Produit',
       suppliesIntro:
@@ -3286,6 +3310,18 @@ const en: Strings = {
         ac: 'Air conditioning',
         balcony: 'Balcony',
       },
+      rules: 'Building rules',
+      rulesHere: 'In your building',
+      smoking: {
+        street: 'Smoking: only outside, off the building',
+        building: 'Smoking: only in the spot the building allows',
+        balcony: 'Smoking: on the balcony, never inside',
+      },
+      quiet: (from: string, until: string) => `Quiet hours from ${from} to ${until}`,
+      guests: {
+        free: 'Your guests come in with you, no registration needed',
+        register: 'Register your guests in advance (portaria or building app), or they may be turned away',
+      },
     },
     rules: {
       title: 'Rules',
@@ -3359,6 +3395,16 @@ const en: Strings = {
           : `${n} cleanings planned in your contract. The dates show here as soon as the team sets them.`,
       moreToSchedule: (n: number) => (n === 1 ? 'And 1 more, not dated yet.' : `And ${n} more, not dated yet.`),
       dateSoon: 'date coming soon',
+      howTitle: 'How it works',
+      entry: {
+        key: 'The cleaner has a key: no need to be home',
+        someone_home: 'Someone must be home to let the cleaner in',
+        portaria: 'The cleaner picks up the key at the portaria',
+      },
+      products: {
+        provided: 'Supplies are already in the apartment: nothing to buy',
+        residents: 'Supplies are on you: see the list below',
+      },
       suppliesTitle: 'Supplies to have',
       suppliesProduct: 'Product',
       suppliesIntro:

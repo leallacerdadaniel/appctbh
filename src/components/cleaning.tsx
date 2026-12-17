@@ -120,18 +120,48 @@ export function CleaningVisits() {
   );
 }
 
-/** Supplies the student must keep at home, with the Portuguese names to buy them. */
+/**
+ * How the cleaning works in this apartment (2026-12-17, panel › Informações dos aptos › Faxina): how the cleaner gets
+ * in, who buys the supplies and what else the team wrote. Nothing when the team wrote nothing.
+ */
+export function CleaningHow() {
+  const { t, lang } = useI18n();
+  const c = t.apartment.cleaning;
+  const cleaning = useHome().apartment.building.cleaning;
+  if (!cleaning) return null;
+  return (
+    <Section title={c.howTitle}>
+      {(cleaning.entry || cleaning.products) && (
+        <Card style={styles.listCard}>
+          <ListGroup inset>
+            {cleaning.entry && <ListRow icon={cleaning.entry === 'someone_home' ? 'door' : 'key'} title={c.entry[cleaning.entry]} />}
+            {cleaning.products && <ListRow icon="cleaning" title={c.products[cleaning.products]} />}
+          </ListGroup>
+        </Card>
+      )}
+      {cleaning.how && (
+        <Card>
+          <AppText>{cleaning.how[lang]}</AppText>
+        </Card>
+      )}
+    </Section>
+  );
+}
+
+/** Supplies the student must keep at home, with the Portuguese names to buy them (none when the apartment has them). */
 export function CleaningSupplies() {
   const theme = useTheme();
   const toast = useToast();
   const { t, lang } = useI18n();
   const c = t.apartment.cleaning;
+  const provided = useHome().apartment.building.cleaning?.products === 'provided';
 
   async function copyList() {
     await Clipboard.setStringAsync(cleaningSupplies.map((s) => `• ${s.pt}`).join('\n'));
     toast(c.listCopied);
   }
 
+  if (provided) return null;
   return (
     <Section title={c.suppliesTitle} subtitle={c.suppliesIntro}>
       <Card style={{ gap: Spacing.sm }}>
@@ -171,6 +201,7 @@ export function CleaningSupplies() {
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const styles = StyleSheet.create({
+  listCard: { paddingVertical: 0 },
   rhythm: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   tabs: { flexDirection: 'row', gap: Spacing.sm },
   tableHead: { flexDirection: 'row', paddingTop: 4 },

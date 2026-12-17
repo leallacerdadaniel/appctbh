@@ -317,6 +317,16 @@ próprio artefato).
   comuns do painel e pela IA da mensagem; o app mostra em L'immeuble › Équipements; a Charlotte e a IA do WhatsApp leem.
   Site: commit `7a86d985` na mesma branch, sem push. Publicadas na produção em 17/12, com o ok do Daniel:
   `read-apartment-message` v3, `whatsapp-ia` v14 e `app-assistant` v19 (também no dev).
+  **Regras do prédio e faxina na ficha** (17/12/2026, do jeito de atender: fumar, silêncio, visitas e a faxina mudam de
+  apto para apto): `building_info.rules {smoking street|building|balcony, quiet_from, quiet_until, guests free|register,
+  how {fr,en}}` e `building_info.cleaning {products provided|residents, entry key|someone_home|portaria, how {fr,en}}`;
+  ritmo, dia e hora da faxina continuam no contrato (`apartment_rentals`). Sem SQL (a regra não recusa chave nova; quem lê
+  confere os valores). Painel: blocos Regras do prédio e Faxina em Informações dos aptos, também preenchidos pela IA da
+  mensagem; a Base do WhatsApp conta "Regras do prédio" como vindo do app. App: L'immeuble e Règles mostram as regras
+  (`BuildingRules` em `src/components/building-ui.tsx`); Ménage mostra "Comment ça se passe" e esconde a lista de produtos
+  quando eles ficam no apto. A Charlotte e a IA do WhatsApp (trechos `[predio]` e `[faxina]`) leem. Apto de teste do dev
+  com dados; `app-assistant` publicada no dev. Site: branch `whatsapp/jeito-de-atender` (worktree
+  `../chez-toi-bh-atendimento`, sem push).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
@@ -440,6 +450,21 @@ próprio artefato).
   Business Suite, sem a IA da Meta e sem marketing → Hub (Add channel › "Yes, Business App" › portfólio Chez Toi BH ›
   QR code, permitir histórico e contatos) → webhook no Hub em até 24 h (salvar começa o histórico) → conferir
   `wa_webhook_events`.
+  **Ligado em 17/12/2026** (fim da tarde): +55 31 9798-8385 no Hub da 360dialog, plano Regular (cobrança em reais não
+  existe lá), WABA `2066156010844366`, `phone_number_id` `1022997597558587`. O histórico de 6 meses chegou enquanto a
+  função recusava (401) e se perdeu: o Hub não deixa pedir de novo, e o Daniel decidiu não reconectar. A função responde
+  200 na hora e processa depois (`EdgeRuntime.waitUntil`; o que falhou ou travou ganha uma nova tentativa), só aceita o
+  número da Chez Toi (`WA_PHONE_NUMBER_IDS`) e não toma o código da Meta de quem usa nome de usuário por telefone
+  (`phoneOf`). **Grupos não chegam na coexistência** (a API de grupos da Meta não vale para número do app Business):
+  os grupos por apartamento ficam com a equipe; a IA só vê conversa individual.
+  **Jeito de atender** (17/12/2026): guia em `docs/whatsapp/jeito-de-atender.md` do site, tirado de 11 conversas
+  exportadas pelo Daniel (as exportações são dados pessoais e nunca entram no Git), com as decisões dele (sempre
+  "vous", aluguel sempre no dia 1, taxa de adesão de R$ 800, desconto só caso a caso, aviso prévio só no contrato,
+  roupa de cama e toalhas lavadas na saída). Na produção em 17/12, com o ok do Daniel: as instruções da `whatsapp-ia`
+  com o tom da equipe e 12 respostas da casa (`wa_kb_items.source = 'conversas'`, "das conversas, revisar" na tela;
+  `supabase/aplicadas/2026-12-17_whatsapp_respostas_das_conversas.sql` do site). Modo proprietário (a IA escreve o
+  rascunho e a equipe manda) em andamento na branch `whatsapp/proprietarios` do site (worktree
+  `../chez-toi-bh-proprietarios`).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
