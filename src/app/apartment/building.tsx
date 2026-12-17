@@ -22,7 +22,7 @@ export default function BuildingScreen() {
   const toast = useToast();
   const { t, lang } = useI18n();
   const b = t.apartment.building;
-  const { portaria, access, laundry, gourmet, amenities, inApartment } = useHome().apartment.building;
+  const { portaria, access, laundry, gourmet, amenities, amenitiesHow, inApartment } = useHome().apartment.building;
   const portariaLabel = usePortariaLabel(portaria);
 
   async function copy(code: string) {
@@ -115,18 +115,26 @@ export default function BuildingScreen() {
         </Section>
       )}
 
-      {(amenities.length > 0 || inApartment.length > 0) && (
+      {(amenities.length > 0 || inApartment.length > 0 || amenitiesHow) && (
         <Section title={b.amenities}>
-          <Card style={styles.listCard}>
-            <ListGroup inset>
-              {amenities.map((a) => (
-                <ListRow key={a} icon={AMENITY_ICON[a] ?? 'checkCircle'} title={b.amenity[a]} />
-              ))}
-              {inApartment.map((a) => (
-                <ListRow key={a} icon={AMENITY_ICON[a] ?? 'checkCircle'} title={b.amenity[a]} subtitle={b.inApartment} />
-              ))}
-            </ListGroup>
-          </Card>
+          {(amenities.length > 0 || inApartment.length > 0) && (
+            <Card style={styles.listCard}>
+              <ListGroup inset>
+                {amenities.map((a) => (
+                  <ListRow key={a} icon={AMENITY_ICON[a] ?? 'checkCircle'} title={b.amenity[a]} />
+                ))}
+                {inApartment.map((a) => (
+                  <ListRow key={a} icon={AMENITY_ICON[a] ?? 'checkCircle'} title={b.amenity[a]} subtitle={b.inApartment} />
+                ))}
+              </ListGroup>
+            </Card>
+          )}
+          {/* How to use them (booking, key, hours), as the team wrote it. */}
+          {amenitiesHow && (
+            <Card>
+              <AppText>{amenitiesHow[lang]}</AppText>
+            </Card>
+          )}
         </Section>
       )}
     </Screen>

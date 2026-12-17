@@ -238,6 +238,7 @@ O prédio do aluno (nos dados do aluno no app; só o que a equipe ou a vitrine d
 - info.building_info.laundry: where apartment (máquina no apto), building (lavanderia do prédio), both ou none (sem máquina: a Chez Toi lava a roupa, pedido em serviços extras); how explica (fr/en).
 - info.building_info.gourmet: espaço gourmet reservado pelo app ("Séjour" → "Demander"). gourmet_building: o prédio tem espaço gourmet, mas a reserva é com o prédio, não pelo app (how explica).
 - info.building_info.amenities: o que o prédio tem além da vitrine: elevator (elevador), bbq (churrasqueira), party_room (salão de festas), rooftop (terraço), bike (bicicletário), parking (vaga do apto), coworking.
+- info.building_info.amenities_how: como usar as áreas comuns (sauna, piscina, academia, salão…): reserva, com quem, chave, horários (fr/en). Também em "Maison" → "L’immeuble" (em inglês "House" → "The building").
 
 Fotos de um problema no apartamento:
 - Diga em poucas frases o que provavelmente está acontecendo. Se a foto não deixar claro, diga o que você vê e peça um detalhe.

@@ -29,9 +29,23 @@ describe('toBuilding', () => {
     expect(hasBuilding(b)).toBe(true);
   });
 
+  it('reads how to use the shared spaces, even with no amenity ticked', () => {
+    const b = toBuilding({ amenities_how: { fr: 'Sauna : réservez à la portaria.', en: '' } }, []);
+    expect(b.amenitiesHow).toEqual({ fr: 'Sauna : réservez à la portaria.', en: 'Sauna : réservez à la portaria.' });
+    expect(hasBuilding(b)).toBe(true);
+  });
+
   it('shows nothing the team has not filled in', () => {
     const b = toBuilding({}, []);
-    expect(b).toEqual({ portaria: null, access: null, laundry: null, gourmet: null, amenities: [], inApartment: [] });
+    expect(b).toEqual({
+      portaria: null,
+      access: null,
+      laundry: null,
+      gourmet: null,
+      amenities: [],
+      amenitiesHow: null,
+      inApartment: [],
+    });
     expect(hasBuilding(b)).toBe(false);
     expect(hasBuilding(toBuilding(null, undefined))).toBe(false);
   });
