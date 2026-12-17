@@ -4,11 +4,11 @@ Guia para o Daniel pôr o app no teste interno do Google Play e deixar a ficha p
 Tudo aqui é feito no Play Console (play.google.com/console) com a conta Google da Chez Toi, a da organização
 CHEZ TOI BH. O passo a passo do EAS está em [eas-setup.md](eas-setup.md).
 
-**Estado em 17/12/2026:** passos 1 e 3 feitos. URL da produção no EAS (preview e production), chave de envio criada
-e guardada no EAS, e o primeiro **.aab pronto**: versão 1.0.0 (3), sem push no Android (o Daniel deixou o Firebase
-para depois), build `0fc0eb04-2977-4fd7-b97a-0573f57ead49` em expo.dev › projeto `chez-toi-bh` › Builds. O EAS guarda
-o arquivo até 16/01/2027. O build 1.0.0 (2) falhou no lint do Android (traduções do iOS no `locales/fr.json`, corrigido).
-O 1.0.0 (3) não entra com a conta de demonstração (seção 5): para o teste interno, subir o próximo, 1.0.0 (4).
+**Estado em 17/12/2026:** passos 1, 2, 3 e 8 feitos. URL da produção no EAS (preview e production), chave de envio
+criada e guardada no EAS, Firebase com push (seção 7), conta de demonstração (seção 5) e o **.aab para subir na Play:
+1.0.0 (4)**, build `caf4e909-9255-41e1-b395-f442d71a8688` em expo.dev › projeto `chez-toi-bh` › Builds (o EAS guarda o
+arquivo até 16/01/2027). Não usar os anteriores: o 1.0.0 (2) falhou no lint do Android (traduções do iOS no
+`locales/fr.json`, corrigido) e o 1.0.0 (3) não tem push nem entra com a conta de demonstração.
 
 ## Na ordem
 
@@ -296,7 +296,12 @@ equipe precisa da conta de um aluno de verdade.
 ## 7. Firebase (push no Android)
 
 Sem o Firebase o app funciona, só não recebe push no Android (o iOS usa a chave da Apple, que vem com a conta
-aprovada). Com a conta Google da Chez Toi:
+aprovada). **Feito em 17/12/2026:** projeto `chez-toi-bh-app-69e21` ("CHEZ TOI BH App", plano Spark, conta Google da
+Chez Toi), app Android `br.cheztoibh.app` e o `google-services.json` no EAS como variável de arquivo secreta
+`GOOGLE_SERVICES_JSON` (preview e production), a partir do build 1.0.0 (4), e a chave FCM V1 da conta de serviço
+`firebase-adminsdk-fbsvc@…` no expo.dev (subida pelo Daniel, conferida em `eas credentials`). Os passos abaixo ficam
+para refazer, se um dia for preciso.
+Com a conta Google da Chez Toi:
 
 1. console.firebase.google.com › Criar projeto `Chez Toi BH app` (Google Analytics: **não**).
 2. Adicionar app › Android › pacote `br.cheztoibh.app` › baixar o `google-services.json`.

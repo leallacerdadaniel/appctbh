@@ -12,7 +12,9 @@ aprovada (primeiro `eas build -p ios`), Firebase para o push no Android, primeir
 **17/12/2026 (Android primeiro, a conta da Play está pronta):** guia do Play Console em [google-play.md](google-play.md)
 (ordem dos passos, declarações, ficha em FR/EN/PT, conta de demonstração). `app.config.js` põe o
 `google-services.json` no build só quando ele existe; `AD_ID` bloqueado no `app.json`. O primeiro build Android tem
-de ser interativo: o EAS só gera a chave de envio (keystore) com alguém confirmando.
+de ser interativo: o EAS só gera a chave de envio (keystore) com alguém confirmando. Feitos no mesmo dia: URL da
+produção em preview e production, chave de envio no EAS, Firebase (`GOOGLE_SERVICES_JSON` no EAS) e a conta de
+demonstração `demo@appctbh.test`; a chave FCM V1 da conta de serviço o Daniel subiu no expo.dev.
 
 O que já está pronto no repositório: `eas.json` (perfis `development`, `preview`, `production`),
 `app.json` (permissões enxutas, manifesto de privacidade do iOS, criptografia isenta, ícone adaptativo do Android,
