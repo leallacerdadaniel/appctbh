@@ -8,6 +8,7 @@ CHEZ TOI BH. O passo a passo do EAS está em [eas-setup.md](eas-setup.md).
 e guardada no EAS, e o primeiro **.aab pronto**: versão 1.0.0 (3), sem push no Android (o Daniel deixou o Firebase
 para depois), build `0fc0eb04-2977-4fd7-b97a-0573f57ead49` em expo.dev › projeto `chez-toi-bh` › Builds. O EAS guarda
 o arquivo até 16/01/2027. O build 1.0.0 (2) falhou no lint do Android (traduções do iOS no `locales/fr.json`, corrigido).
+O 1.0.0 (3) não entra com a conta de demonstração (seção 5): para o teste interno, subir o próximo, 1.0.0 (4).
 
 ## Na ordem
 
@@ -20,7 +21,7 @@ o arquivo até 16/01/2027. O build 1.0.0 (2) falhou no lint do Android (traduç�
 | 5 | Daniel | Conteúdo do app: as declarações das seções 3 a 6 (uns 30 min com este guia) | a liberação |
 | 6 | Daniel | Teste interno: lista de testadores e o primeiro .aab enviado à mão (seção 2) | a equipe instalar |
 | 7 | Equipe | Abrir o link de participação no celular Android, aceitar e instalar pela Play | |
-| 8 | Daniel e equipe | Conta de demonstração na produção (seção 5) | a equipe entrar e a revisão da produção |
+| 8 | Claude | Conta de demonstração no banco de teste (seção 5), pronta em 17/12; vale do build 1.0.0 (4) em diante | a equipe entrar e a revisão da produção |
 | 9 | Daniel | Ficha da loja e capturas de tela (seção 4); depois, produção (seção 8), só com o ok dele | a loja aberta |
 
 A Play só aceita o primeiro .aab enviado à mão. Do segundo em diante, `eas submit` manda sozinho
@@ -254,27 +255,30 @@ O app é em francês e inglês.
 
 ## 5. Conta de demonstração
 
-O app só abre com login de um aluno que tem estadia na janela do app (hoje de 01/01/2027 a 31/05/2027, em
-`app_settings`). A equipe precisa dela para testar o build de produção, e a Play pede login e senha na declaração
-**Acesso ao app** antes de revisar a versão de produção.
+**Pronta desde 17/12/2026 (decisão do Daniel: no banco de teste, a produção fica intacta).**
 
-Ela **não pode** ser a conta de um aluno de verdade: o revisor do Google veria endereço, Wi-Fi e os códigos da
-porta de um apartamento real. O caminho que sugiro (decisão do Daniel, porque mexe no banco do site):
+- **E-mail:** `demo@appctbh.test`. **Senha:** no `.env.local` da pasta do app, linha `TEST_DEMO_PASSWORD` (fora do
+  Git; nunca no chat).
+- É a Camille Laurent, quarta moradora fictícia do "Apê de teste Savassi" no `appctbh`, com a Léa, o Hugo e a Chloé:
+  aluguel, faxinas, despesas, tarefas, mural e viagens de mentira.
+- Como funciona: o app manda **todo e-mail `@appctbh.test`** para o projeto de teste (`src/lib/app-api.ts`,
+  `isTestAccount`), mesmo no build da loja; o resto vai para a produção. `.test` é um domínio reservado: nenhum aluno
+  tem. Vale a partir do build 1.0.0 (4); o build 3 não tem isso.
+- A Charlotte e a moderação da comunidade só respondem na demo quando houver uma `ANTHROPIC_API_KEY` válida no
+  `appctbh` (a de lá é recusada desde 27/11/2026). O Daniel põe a chave em Supabase › `appctbh` › Edge Functions › Secrets.
+- A estadia de teste vai até 31/01/2027 e o acesso até 30 dias depois. Antes de 02/03/2027, prolongar no `appctbh` as
+  datas do aluguel `…0010`, dos 4 moradores e o `access_end` de `app_settings`, senão a demo para de entrar.
+- Se a conta parar de entrar (um revisor trocou a senha ou excluiu a conta), recriar no `appctbh` e trocar a senha na Play.
 
-1. No admin do site, um apartamento **"Démonstration"** fora da vitrine, sem fotos de um apê real, e um aluguel
-   para um morador fictício ("Demo Chez Toi", e-mail numa caixa da Chez Toi, por exemplo `demo@cheztoibh.com.br`),
-   de 01/01/2027 a 30/06/2027.
-   Atenção: o aluguel novo gera mensalidades e faxinas pelo gatilho do site. Com valor zero, não deve mexer no
-   Resultado Mensal, mas conferir antes nas telas de Pagamentos e Faxinas.
-2. No painel, **Informações dos aptos**: Wi-Fi, lixo e portaria inventados para o apto de demonstração.
-3. No painel, **Acesso ao app** › convidar o morador fictício (senha provisória mostrada uma vez). Entrar uma vez
-   no app, trocar a senha e guardar a senha num cofre da equipe, nunca no Git nem no chat.
-4. Na Play, Acesso ao app › Adicionar instruções:
-   - Nome: `Compte de démonstration`
-   - Usuário e senha: os da conta acima
-   - Instruções: `Sign in with these credentials. On first launch, choose a language, accept the house rules and skip the permissions. The app is only for Chez Toi BH residents; this demo account shows a fictitious apartment.`
+Na Play, **Conteúdo do app › Acesso ao app** › Todas ou algumas funcionalidades são restritas › Adicionar instruções:
 
-Depois de pronta, a conta serve também para as capturas de tela (seção 4).
+- Nome: `Compte de démonstration`
+- Nome de usuário: `demo@appctbh.test`
+- Senha: a do `.env.local`
+- Outras informações: `The app is only for Chez Toi BH residents. This demo account shows a fictitious apartment and roommates. On first launch, choose a language, accept the house rules and skip the permissions.`
+
+A mesma conta serve para a equipe testar o build e para as capturas de tela (seção 4). Para ver os dados reais, a
+equipe precisa da conta de um aluno de verdade.
 
 ## 6. Classificação do conteúdo (questionário IARC)
 

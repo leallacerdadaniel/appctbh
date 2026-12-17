@@ -430,7 +430,11 @@ próprio artefato).
   `EXPO_PUBLIC_APP_API_URL` no EAS: **development no `appctbh`; preview e production na produção**
   (`miucfiiporxhvvbefonh`, desde 17/12/2026, com o ok do Daniel; são duas variáveis com o mesmo nome, uma por grupo de
   ambientes: `env:set` numa delas não mexe na outra). Identificador do app decidido:
-  `br.cheztoibh.app` (não muda depois do primeiro envio). Cuidado: `eas init` e `eas update:configure` reescrevem o
+  `br.cheztoibh.app` (não muda depois do primeiro envio). **Contas de teste em qualquer build** (17/12/2026, decisão do
+  Daniel): todo e-mail `@appctbh.test` entra no `appctbh`, mesmo no build da loja (`isTestAccount`/`setTestBackend` em
+  `src/lib/app-api.ts`, guardado na sessão em `src/lib/auth.tsx`). A conta de demonstração das lojas é
+  `demo@appctbh.test` (Camille, quarta moradora do apê de teste; senha `TEST_DEMO_PASSWORD` no `.env.local`); nunca criar
+  estadia de mentira na produção. Cuidado: `eas init` e `eas update:configure` reescrevem o
   `app.json` inteiro com a configuração calculada (duplicam o manifesto de privacidade); conferir o diff e manter só a
   mudança pretendida. O Metro precisa rodar fora do sandbox (terminal do usuário) para assinar o manifesto do Expo Go. O site foi verificado (09/11/2026): domínio `cheztoibh.com.br` no Search Console da conta Google da
   Chez Toi, por um TXT `google-site-verification` na raiz do DNS (HostGator, dns3/dns4). Não apagar esse TXT.

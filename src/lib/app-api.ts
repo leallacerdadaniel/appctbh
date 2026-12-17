@@ -6,12 +6,30 @@
 import { bodyHasLink } from '@/lib/no-links';
 
 const BASE_URL = process.env.EXPO_PUBLIC_APP_API_URL ?? '';
+
 /**
- * Requests (wave 6) live in a second function, "app-requests", in the same Supabase project; it accepts
- * the same session token. Defaults to the sibling of the app-api URL.
+ * Test accounts (owner, 2026-12-17): an e-mail at appctbh.test, a reserved domain no student can ever have, signs in
+ * against the test project (appctbh: a fictitious apartment, roommates and posts), whatever the build points at.
+ * The store reviewers and the team use one (docs/google-play.md, section 5), so the production database never holds
+ * a fake stay.
  */
-const REQUESTS_URL =
-  process.env.EXPO_PUBLIC_REQUESTS_API_URL ?? BASE_URL.replace(/\/[^/]*$/, '/app-requests');
+const TEST_ACCOUNT_DOMAIN = '@appctbh.test';
+const TEST_API_URL = 'https://gxhvhacqemdwwebsftcd.supabase.co/functions/v1/app-api';
+
+export const isTestAccount = (email: string) => email.trim().toLowerCase().endsWith(TEST_ACCOUNT_DOMAIN);
+
+let testBackend = false;
+
+/** Every call goes to the test project (true) or to the build's own (false). Set by lib/auth around the session. */
+export function setTestBackend(on: boolean) {
+  testBackend = on;
+}
+
+const baseUrl = () => (testBackend ? TEST_API_URL : BASE_URL);
+/** Sibling functions in the same Supabase project; all accept the app-api session token. */
+const sibling = (name: string) => baseUrl().replace(/\/[^/]*$/, `/${name}`);
+/** A function's own address variable wins, except for test accounts, which stay inside the test project. */
+const functionUrl = (own: string | undefined, name: string) => (testBackend ? undefined : own) ?? sibling(name);
 
 export type ApiError =
   | 'wrongCredentials'
@@ -71,25 +89,25 @@ const AI_TIMEOUT_MS = 120_000;
 const MODERATED_TIMEOUT_MS = 60_000;
 
 export function appApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(BASE_URL, route, options);
+  return call<T>(baseUrl(), route, options);
 }
 
-/** Same as appApi, for the "app-requests" function. */
+/**
+ * Same as appApi, for the "app-requests" function (wave 6), in the same Supabase project; it accepts the same
+ * session token.
+ */
 export function requestsApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(REQUESTS_URL, route, options);
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_REQUESTS_API_URL, 'app-requests'), route, options);
 }
-
-/** Sibling functions in the same Supabase project; all accept the app-api session token. */
-const sibling = (name: string) => BASE_URL.replace(/\/[^/]*$/, `/${name}`);
 
 /** "app-house": chores, notices (the bell), how to pay Chez Toi, push device registration. */
 export function houseApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(process.env.EXPO_PUBLIC_HOUSE_API_URL ?? sibling('app-house'), route, options);
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_HOUSE_API_URL, 'app-house'), route, options);
 }
 
 /** "app-assistant": the AI assistant (contract, rules, guide, the student's own data). */
 export function assistantApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(process.env.EXPO_PUBLIC_ASSISTANT_API_URL ?? sibling('app-assistant'), route, {
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_ASSISTANT_API_URL, 'app-assistant'), route, {
     timeoutMs: AI_TIMEOUT_MS,
     ...options,
     allowLinks: true,
@@ -98,18 +116,18 @@ export function assistantApi<T>(route: string, options: CallOptions = {}): Promi
 
 /** "app-events": what's on in BH (CCBB, Palácio das Artes, city open data, links pasted by the team). */
 export function eventsApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(process.env.EXPO_PUBLIC_EVENTS_API_URL ?? sibling('app-events'), route, options);
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_EVENTS_API_URL, 'app-events'), route, options);
 }
 
 /** "app-feedback" (wave 14): feedback to the team and its replies, the stay surveys, refer a friend. */
 export function feedbackApi<T>(route: string, options: CallOptions = {}): Promise<T> {
-  return call<T>(process.env.EXPO_PUBLIC_FEEDBACK_API_URL ?? sibling('app-feedback'), route, options);
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_FEEDBACK_API_URL, 'app-feedback'), route, options);
 }
 
 /** "app-community": the residents' wall, group trips, Chez Toi events, reports and blocks (wave 15). */
 export function communityApi<T>(route: string, options: CallOptions = {}): Promise<T> {
   // Posts, comments and trips wait for the AI moderation before answering.
-  return call<T>(process.env.EXPO_PUBLIC_COMMUNITY_API_URL ?? sibling('app-community'), route, {
+  return call<T>(functionUrl(process.env.EXPO_PUBLIC_COMMUNITY_API_URL, 'app-community'), route, {
     timeoutMs: MODERATED_TIMEOUT_MS,
     ...options,
   });
