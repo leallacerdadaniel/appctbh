@@ -3,7 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 
-import { appApi, AppApiError } from '@/lib/app-api';
+import { appApi, AppApiError, isTestAccount, setTestBackend } from '@/lib/app-api';
 
 /**
  * The app's own login (separate from the website's accounts): e‑mail of the contract + temporary
@@ -23,7 +23,8 @@ export type SignInError = 'invalidEmail' | 'wrongCredentials' | 'accessEnded' | 
 export type SignOutReason = 'accessEnded' | 'deleted' | 'expired';
 export type DeleteAccountError = 'wrongCredentials' | 'tooMany' | 'links' | 'network' | 'server';
 
-type Session = { token: string | null; mustChangePassword: boolean };
+/** `testAccount`: signed in with an @appctbh.test e-mail, so every call goes to the test project (lib/app-api). */
+type Session = { token: string | null; mustChangePassword: boolean; testAccount?: boolean };
 
 type AuthState = {
   ready: boolean;
@@ -73,7 +74,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     loadSession()
       .then((raw) => {
-        if (raw) setSession({ ...signedOut, ...JSON.parse(raw) });
+        if (!raw) return;
+        const saved: Session = { ...signedOut, ...JSON.parse(raw) };
+        setTestBackend(!!saved.testAccount);
+        setSession(saved);
       })
       .catch(() => {})
       .finally(() => setReady(true));
@@ -86,13 +90,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signIn(email: string, pwd: string): Promise<SignInError | null> {
     if (!email.includes('@')) return 'invalidEmail';
+    const testAccount = isTestAccount(email);
+    setTestBackend(testAccount);
     try {
       const r = await appApi<{ token: string; mustChangePassword: boolean }>('login', { body: { email, password: pwd } });
       setLastPassword(pwd);
       setSignOutReason(null);
-      update({ token: r.token, mustChangePassword: r.mustChangePassword });
+      update({ token: r.token, mustChangePassword: r.mustChangePassword, testAccount });
       return null;
     } catch (e) {
+      setTestBackend(false);
       const code = e instanceof AppApiError ? e.code : 'server';
       if (code === 'network' || code === 'accessEnded' || code === 'tooMany') return code;
       // Only what the server calls wrong credentials is shown as such: a blocked or failing login is not a typo.
@@ -101,6 +108,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function signInWithToken(token: string) {
+    // "Forgot password" and first access always talk to the build's own project.
+    setTestBackend(false);
     setLastPassword(null);
     setSignOutReason(null);
     update({ token, mustChangePassword: false });
@@ -114,7 +123,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: { password: newPassword, ...(lastPassword ? { currentPassword: lastPassword } : {}) },
       });
       setLastPassword(null);
-      update({ token: r.token, mustChangePassword: false });
+      update({ token: r.token, mustChangePassword: false, testAccount: session.testAccount });
       return true;
     } catch (e) {
       if (e instanceof AppApiError && e.code === 'unauthorized') signOut('expired');
@@ -144,6 +153,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // if that refusal was a passing failure the logout would sign the student out of every phone.
     // Fire and forget: no network must not keep anyone signed in.
     if (!why && session.token) appApi('logout', { token: session.token }).catch(() => {});
+    // After the logout above has left (its address is taken when it is called): back to the build's own project.
+    setTestBackend(false);
     setLastPassword(null);
     setSignOutReason(why);
     // The offline copy of the student's data (lib/home.tsx) leaves with the session.

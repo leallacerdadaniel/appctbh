@@ -43,7 +43,7 @@ próprio artefato).
 | 4 (parte) | Painel: preços dos extras e 11 telas do "App do aluno" | **No ar no site desde 13/11/2026** (`main` do site no commit `db965fd0`, publicada pelo Lovable); as 13 telas conferidas no ar com o login da equipe, sem gravar nada |
 | Revisões V2 | Segurança, design e tour, lojas | **Feito no desenvolvimento (09/11/2026, noite)**: 021 (limites atômicos, grants, exclusão numa transação), as 9 funções republicadas, tour refeito, ajustes de UX, `app.json`/`eas.json`, abertura animada; resumo em `docs/v2-app-chez-toi.html` |
 | 9 (parte) | Push | **Servidor pronto no desenvolvimento (09/11/2026)**: 022 + função `app-push` + `src/lib/push.ts`; chega ao celular só com build nativo, chave APNs e Firebase (`docs/eas-setup.md`) |
-| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: falta conta Apple/Google, `eas init` e o primeiro build) |
+| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: .aab Android 1.0.0 (4) pronto no EAS em 17/12/2026, com a produção, push pelo Firebase `chez-toi-bh-app-69e21` e a conta de demonstração; falta o Daniel criar o app na Play e subir o .aab, ver `docs/google-play.md`; Apple em análise) |
 
 ## Onde mora cada coisa (08/11/2026)
 
@@ -461,11 +461,18 @@ próprio artefato).
   Contas (09/11/2026): o site oficial é `housing.cheztoibh.com.br` (links de privacidade, exclusão e indicação apontam para lá).
   Apple: D-U-N-S obtido, inscrição como organização enviada pelo Apple ID da Chez Toi, em análise. Google Play: conta
   da organização CHEZ TOI BH criada na conta Google da Chez Toi (não na pessoal do Daniel); comerciante declarado e documento
-  enviado (09/11/2026, em análise); falta a verificação dos telefones.
+  enviado (09/11/2026, em análise); em 17/12/2026 o Daniel avisou que a conta da Play está toda certa (a da Apple
+  continua em análise). Guia do teste interno e da ficha da loja: `docs/google-play.md`.
   Expo/EAS (09/11/2026): projeto `@chez-toi-bh/chez-toi-bh` (organização `chez-toi-bh`, logado como `cheztoibh`), ID no
   `app.json` (`extra.eas.projectId`), `expo-updates` com canais `development`/`preview`/`production`, variável
-  `EXPO_PUBLIC_APP_API_URL` no EAS nos três ambientes (por enquanto o `appctbh`). Identificador do app decidido:
-  `br.cheztoibh.app` (não muda depois do primeiro envio). Cuidado: `eas init` e `eas update:configure` reescrevem o
+  `EXPO_PUBLIC_APP_API_URL` no EAS: **development no `appctbh`; preview e production na produção**
+  (`miucfiiporxhvvbefonh`, desde 17/12/2026, com o ok do Daniel; são duas variáveis com o mesmo nome, uma por grupo de
+  ambientes: `env:set` numa delas não mexe na outra). Identificador do app decidido:
+  `br.cheztoibh.app` (não muda depois do primeiro envio). **Contas de teste em qualquer build** (17/12/2026, decisão do
+  Daniel): todo e-mail `@appctbh.test` entra no `appctbh`, mesmo no build da loja (`isTestAccount`/`setTestBackend` em
+  `src/lib/app-api.ts`, guardado na sessão em `src/lib/auth.tsx`). A conta de demonstração das lojas é
+  `demo@appctbh.test` (Camille, quarta moradora do apê de teste; senha `TEST_DEMO_PASSWORD` no `.env.local`); nunca criar
+  estadia de mentira na produção. Cuidado: `eas init` e `eas update:configure` reescrevem o
   `app.json` inteiro com a configuração calculada (duplicam o manifesto de privacidade); conferir o diff e manter só a
   mudança pretendida. O Metro precisa rodar fora do sandbox (terminal do usuário) para assinar o manifesto do Expo Go. O site foi verificado (09/11/2026): domínio `cheztoibh.com.br` no Search Console da conta Google da
   Chez Toi, por um TXT `google-site-verification` na raiz do DNS (HostGator, dns3/dns4). Não apagar esse TXT.
