@@ -50,6 +50,8 @@ export type Building = {
   /** bookable: booked in the app (Séjour › Demander); otherwise with the building. */
   gourmet: { bookable: boolean; name: Localized | null; how: Localized | null } | null;
   amenities: Amenity[];
+  /** How to use the shared spaces (booking, key, hours), from the panel (2026-12-17). */
+  amenitiesHow: Localized | null;
   inApartment: ApartmentFeature[];
 };
 
@@ -124,10 +126,18 @@ export function toBuilding(buildingInfo: unknown, listingAmenities: unknown): Bu
   const amenities = AMENITIES.filter((x) => listing.has(x) || extras.has(x));
   const inApartment = (['ac', 'balcony'] as const).filter((x) => listing.has(x));
 
-  return { portaria, access, laundry, gourmet, amenities, inApartment };
+  return { portaria, access, laundry, gourmet, amenities, amenitiesHow: localized(b.amenities_how), inApartment };
 }
 
 /** Whether Maison has anything to show about the building. */
 export function hasBuilding(b: Building) {
-  return !!(b.portaria || b.access?.how || b.laundry || b.gourmet || b.amenities.length || b.inApartment.length);
+  return !!(
+    b.portaria ||
+    b.access?.how ||
+    b.laundry ||
+    b.gourmet ||
+    b.amenities.length ||
+    b.amenitiesHow ||
+    b.inApartment.length
+  );
 }

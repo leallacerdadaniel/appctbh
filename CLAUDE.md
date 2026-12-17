@@ -300,7 +300,23 @@ próprio artefato).
   a `whatsapp-ia` dessa branch já foi publicada na produção pelo CLI em 17/12, com o ok do Daniel): tela Informações dos aptos com portaria, acesso,
   roupa, gourmet em 3 opções, áreas comuns e a vitrine só para leitura; "completo" pede portaria (o tipo, não mais o
   WhatsApp) e roupa. IA do WhatsApp: portaria, roupa e áreas comuns contam como "vem do app", e ar-condicionado sai
-  sozinho quando a vitrine não tem; **a IA do WhatsApp nunca recebe os códigos** (manda olhar no app ou passa à equipe).
+  sozinho quando a vitrine não tem. **Códigos no WhatsApp** (Daniel, 17/12/2026: "pode ser pergunta do estudante"): a IA do
+  WhatsApp recebe os códigos da porta e do portão e os passa ao morador do apto, de 7 dias antes da entrada até a saída
+  (no "Testar a IA", o hóspede inventado está na estadia); fora disso manda olhar no app. `whatsapp-ia` publicada na produção
+  em 17/12. **Ficha pela mensagem do proprietário** (17/12/2026, pedido do Daniel): bloco no topo da ficha em Informações dos
+  aptos; a equipe cola a mensagem em português e a função `read-apartment-message` (Claude Opus 5.5, esforço baixo, fallbacks
+  ligados; só `is_staff`; não grava nada) preenche portaria, acesso e códigos, roupa, lixo, gourmet, áreas comuns, Wi-Fi e
+  número, com os textos em FR e EN. Só muda o que a mensagem diz; códigos ficam só nos campos de código (nunca nos textos,
+  que o app mostra o ano todo). Função publicada na produção em 17/12, com o ok do Daniel; a tela entrou na `main` do
+  site pelo PR #40 (merge `ec6d69fb`) e está no ar desde 17/12/2026 (publicada no Lovable, conferida no JavaScript do site). No primeiro uso a API recusou o
+  formato (limite de 16 campos com `null`/`anyOf` na saída estruturada; eram 25): a função v2 não tem `null` (texto vazio,
+  `"unknown"`, `"yes"`/`"no"`), publicada no mesmo dia; branch `app/ficha-mensagem-formato` do site (commit `8d966764`,
+  sem push) com a correção e o rótulo "português, inglês ou francês". **Como usar as áreas comuns** (17/12/2026, "Pode
+  criar" do Daniel, depois que o uso da sauna virou nota sem lugar): `building_info.amenities_how {fr, en}` (reserva,
+  chave, horários). A regra `app_building_info_ok` não recusa chave nova, então não houve SQL. Preenchido no bloco Áreas
+  comuns do painel e pela IA da mensagem; o app mostra em L'immeuble › Équipements; a Charlotte e a IA do WhatsApp leem.
+  Site: commit `7a86d985` na mesma branch, sem push. Publicadas na produção em 17/12, com o ok do Daniel:
+  `read-apartment-message` v3, `whatsapp-ia` v14 e `app-assistant` v19 (também no dev).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
