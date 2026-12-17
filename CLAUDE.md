@@ -310,12 +310,12 @@ próprio artefato).
   que o app mostra o ano todo). Função publicada na produção em 17/12, com o ok do Daniel; a tela entrou na `main` do
   site pelo PR #40 (merge `ec6d69fb`) e está no ar desde 17/12/2026 (publicada no Lovable, conferida no JavaScript do site). No primeiro uso a API recusou o
   formato (limite de 16 campos com `null`/`anyOf` na saída estruturada; eram 25): a função v2 não tem `null` (texto vazio,
-  `"unknown"`, `"yes"`/`"no"`), publicada no mesmo dia; branch `app/ficha-mensagem-formato` do site (commit `8d966764`,
-  sem push) com a correção e o rótulo "português, inglês ou francês". **Como usar as áreas comuns** (17/12/2026, "Pode
+  `"unknown"`, `"yes"`/`"no"`), publicada no mesmo dia; a correção e o rótulo "português, inglês ou francês" entraram na `main` do site
+  pelos PRs #41 e #42 (merge `a4e318f9`). **Como usar as áreas comuns** (17/12/2026, "Pode
   criar" do Daniel, depois que o uso da sauna virou nota sem lugar): `building_info.amenities_how {fr, en}` (reserva,
   chave, horários). A regra `app_building_info_ok` não recusa chave nova, então não houve SQL. Preenchido no bloco Áreas
   comuns do painel e pela IA da mensagem; o app mostra em L'immeuble › Équipements; a Charlotte e a IA do WhatsApp leem.
-  Site: commit `7a86d985` na mesma branch, sem push. Publicadas na produção em 17/12, com o ok do Daniel:
+  Site no ar pelos PRs #41 e #42 (publicado no Lovable em 17/12, conferido no JavaScript do site). Publicadas na produção em 17/12, com o ok do Daniel:
   `read-apartment-message` v3, `whatsapp-ia` v14 e `app-assistant` v19 (também no dev).
   **Regras do prédio e faxina na ficha** (17/12/2026, do jeito de atender: fumar, silêncio, visitas e a faxina mudam de
   apto para apto): `building_info.rules {smoking street|building|balcony, quiet_from, quiet_until, guests free|register,
