@@ -386,8 +386,8 @@ próprio artefato).
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
-  fica fora). Grupo "WhatsApp" no menu do admin v2: **Conversas** (`/admin/whatsapp`, por enquanto só exemplos do código,
-  até o parceiro da Meta (BSP) ligar o número), **Base de conhecimento** (`/admin/whatsapp/base`: respostas da casa e
+  fica fora). Grupo "WhatsApp" no menu do admin v2: **Conversas** (`/admin/whatsapp`: exemplos do código até chegar a
+  primeira conversa de verdade, ver o recebimento abaixo), **Base de conhecimento** (`/admin/whatsapp/base`: respostas da casa e
   ficha por apto com 12 assuntos sugeridos, "não se aplica", copiar de outro apto e a chave "IA ligada neste apto", que
   escolhe os aptos do piloto; Wi-Fi, lixo e Perto de casa contam pelo que o app já tem) e **Modelos de mensagem**
   (`/admin/whatsapp/modelos`: 5 modelos PT/FR/EN, situação na Meta, regras da Meta conferidas na edição). "Testar a IA"
@@ -400,8 +400,30 @@ próprio artefato).
   marcadas para a equipe revisar) e a função publicada pelo CLI. Teste: resposta da base em francês por US$ 0,012 (grava
   o cache) e emergência passada à equipe por US$ 0,0025 (cache lido). **As telas estão no ar desde
   11/12/2026**: PR #32 do site (branch `whatsapp/primeira-fase`, merge `50c8aec3`), publicado pelo Lovable e conferido em
-  `housing.cheztoibh.com.br/admin/whatsapp/base` lendo a produção. Falta: o BSP (webhook, conversas de verdade, envio dos modelos), a equipe revisar as 6 respostas
-  e preencher a ficha do app dos aptos (em 09/12 nenhum apto alugado tinha Wi-Fi, lixo e portaria lá).
+  `housing.cheztoibh.com.br/admin/whatsapp/base` lendo a produção. Falta: ligar o número, a IA respondendo de verdade, o
+  envio dos modelos, a equipe revisar as 6 respostas e preencher a ficha do app dos aptos (em 09/12 nenhum apto alugado
+  tinha Wi-Fi, lixo e portaria lá).
+  **Recebimento (17/12/2026; decisão do Daniel: parceiro 360dialog, cliente direto, coexistência no número que a equipe
+  já usa no app WhatsApp Business).** Virar Tech Provider sozinha travou para empresas na mesma situação (fórum da Meta,
+  12/2026) e não tem volta; as plataformas de atendimento (Digisac, RD Conversas, Zenvia, Octadesk, Blip) guardam as
+  conversas nelas. A 360dialog repassa tudo no formato da Meta (mensagens, o que a equipe manda pelo celular, o histórico
+  de 6 meses uma vez só, os contatos do celular, recibos) para a função `whatsapp-webhook` do site (sem JWT; segredo
+  `WA_WEBHOOK_SECRET` no cabeçalho `x-chez-toi-secret`). Ela guarda a entrega como chegou em `wa_webhook_events` (só
+  service_role), grava contatos (pelo código da Meta, `wa_user_id`, porque quem adota nome de usuário chega sem telefone),
+  conversas e mensagens; 500 faz a 360dialog tentar de novo, sem duplicar. Reconhece o estudante pelo telefone da ficha
+  (`supabase/functions/_shared/whatsapp-phone.ts` do site: +33, 06…, brasileiro com e sem o 9; mesmo número em duas fichas
+  não liga ninguém) entre as locações ativas ou terminadas há até 60 dias, e liga a conversa ao apartamento. A IA ainda
+  não responde e o site ainda não envia. **Na produção desde 17/12/2026, com o ok do Daniel:** migração
+  `whatsapp_recebimento` (`supabase/aplicadas/2026-12-17_whatsapp_recebimento.sql` do site) e a função publicada pelo CLI,
+  que recusa tudo (500) até o Daniel gravar `WA_WEBHOOK_SECRET` no painel (nunca pelo chat). A tela Conversas lendo as
+  conversas de verdade está na branch `whatsapp/recebimento` do site (worktree `../chez-toi-bh-whatsapp`, commits
+  `324c2508` e `d0dd642b`, sem push). Testado de ponta a ponta no `appctbh` com tabelas, função e segredo provisórios,
+  apagados no fim. As três dúvidas (cobrança em reais, nome sem Meta Verified, plano Regular de € 49) foram por e-mail à
+  360dialog em 17/12/2026, mandado pelo Daniel. Ordem para ligar (seção "Segunda fase" do desenho do site): segredo →
+  site publicado → moeda fechada com a 360dialog (número em coexistência não troca depois) → celular sem a caixa do
+  Business Suite, sem a IA da Meta e sem marketing → Hub (Add channel › "Yes, Business App" › portfólio Chez Toi BH ›
+  QR code, permitir histórico e contatos) → webhook no Hub em até 24 h (salvar começa o histórico) → conferir
+  `wa_webhook_events`.
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
