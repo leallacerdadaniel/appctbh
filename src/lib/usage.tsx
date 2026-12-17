@@ -41,7 +41,10 @@ export type UsageAction =
   | 'open_maison'
   | 'open_sejour'
   // 2026-11-27: the Voyages shortcut took the place of Colocs on Accueil
-  | 'open_trips';
+  | 'open_trips'
+  // 2026-12-17: the building (Maison › L'immeuble) and the door and gate codes
+  | 'open_building'
+  | 'copy_door_code';
 
 type UsageEvent = { kind: 'screen' | 'action'; name: string; item?: string; at: string };
 type UsageSearch = { query: string; results: number; at: string };

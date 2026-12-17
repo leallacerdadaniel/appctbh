@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, type ReactNode } fro
 
 import { splitUnit } from '@/lib/address-unit';
 import { appApi, AppApiError } from '@/lib/app-api';
+import { toBuilding, type Building } from '@/lib/building';
 import { useAuth } from '@/lib/auth';
 import { useSessionState } from '@/lib/session-state';
 import type { CleaningVisit } from '@/lib/cleaning';
@@ -27,6 +28,8 @@ type HomeResponse = {
     photo: string | null;
     /** Since 029 (27/11/2026). */
     photos?: unknown[];
+    /** The listing's amenities, English words from the site (since 033, 2026-12-17). */
+    amenities?: unknown[];
   };
   rental: {
     name: string | null;
@@ -50,6 +53,8 @@ type HomeResponse = {
     wifi_name: string | null;
     wifi_password: string | null;
     trash_info?: { fr?: string; en?: string; photos?: { url: string }[]; where?: { fr?: string; en?: string } } | null;
+    /** Portaria, access, laundry, gourmet space, shared spaces (read by src/lib/building.ts). */
+    building_info?: unknown;
   } | null;
   roommates: string[];
   /** Who cleans the apartment (app_cleaners, 2026-11-08); phone only when she agreed to share it. */
@@ -108,6 +113,8 @@ export type Home = {
     wifiPassword: string | null;
     /** Trash instructions from the admin (where the bins are, how to sort, photos); null when nothing was entered. */
     trash: { text: Localized; photos: string[]; where: Localized | null } | null;
+    /** Portaria, door and gate codes, laundry, gourmet space and amenities; only what the apartment has. */
+    building: Building;
   };
   contract: {
     semester: string;
@@ -176,6 +183,7 @@ function toHome(r: HomeResponse): Home {
       wifiName: r.info?.wifi_name || null,
       wifiPassword: r.info?.wifi_password || null,
       trash: toTrash(r.info?.trash_info),
+      building: toBuilding(r.info?.building_info, r.apartment.amenities),
     },
     contract: {
       semester: r.rental.semester,

@@ -127,6 +127,7 @@ function RootStack() {
           <Stack.Screen name="apartment/contract" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="apartment/rules" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="apartment/trash" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="apartment/building" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="apartment/roommates" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="house/visitors" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="house/visitor-edit" options={{ animation: 'slide_from_right' }} />

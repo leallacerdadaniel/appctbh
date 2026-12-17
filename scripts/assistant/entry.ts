@@ -148,7 +148,10 @@ shown(
   't.maison.residents',
   't.community.hubRow',
   't.maison.cleaning',
+  'title={b.section}',
+  'b.doorCode',
 );
+shown('src/app/apartment/building.tsx', 'b.portaria', 'b.access', 'b.laundry', 'b.gourmet', 'b.amenities');
 shown(
   'src/app/(tabs)/sejour.tsx',
   't.chezToi.ask',
@@ -181,7 +184,8 @@ const appMap = [
   `  - ${practical} : ${name('home.around')} (supermarché, pharmacie, boulangerie…, avec le temps à pied), puis ${names('explorerTab.firstSteps', 'portuguese.title', 'health.entry', 'phoneStolen.entry')}, et ${name('aroundMe.title')} (Google Maps là où l’on est).`,
   `  - ${name('explorerTab.firstSteps')} (${s('explorerTab.firstStepsHint')}) est aussi sur ${name('tabs.home')} jusqu’à une semaine après l’arrivée, ou jusqu’à ce que l’étudiant le masque.`,
   `- ${name('tabs.maison')} : ${s('maison.subtitle')}`,
-  `  - ${name('maison.daily')} : ${s('maison.dailyHint')}.`,
+  `  - ${name('maison.daily')} : ${s('maison.dailyHint')} ; avec une serrure électronique, aussi ${names('apartment.building.doorCode', 'apartment.building.gateCode')} (de 7 jours avant l’arrivée jusqu’au départ).`,
+  `  - ${name('apartment.building.section')} : ${s('apartment.building.sectionHint')}, seulement ce que l’immeuble a (${names('apartment.building.portaria', 'apartment.building.access', 'apartment.building.laundry', 'apartment.building.gourmet', 'apartment.building.amenities')}).`,
   // Visitors and packages hidden for now (owner, 2026-11-27): Charlotte doesn't send students to a screen they can't open.
   `  - ${name('maison.roommates')} : ${names('chores.tile', 'expenses.tile', 'maison.roommatesTile')}.`,
   `  - ${name('maison.residents')} : ${name('community.hubRow')} (${s('community.hubRowSubtitle')}).`,

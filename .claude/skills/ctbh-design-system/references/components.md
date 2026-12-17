@@ -145,6 +145,11 @@ Not a `Screen`: `BrandBar back`, a scroll with the title, an intro card (what it
 - `TextLink`: icon + callout medium, 44 pt tall, under a bubble: "Parler à l’équipe" (WhatsApp) under refused answers, answers that mention WhatsApp and the notConfigured / limit / noRental errors; "Réessayer" under busy / network / server errors. Errors use `error` + `warning` icon inside the bubble, never brand red.
 - The conversation stays in memory while the app runs (never on disk); "Nouvelle conversation" clears it.
 
+## Building (`building-ui.tsx`, screen `src/app/apartment/building.tsx`, data `src/lib/building.ts`, 2026-12-17)
+- `CodeRow`: a `ListRow` with the lock icon, the code masked as `••••••` until the eye is tapped, and a copy button (`TapTarget`, ≥ 44 pt). Used for the door and gate codes in Maison › Au quotidien and on the building page. The server only sends the codes from 7 days before move-in to move-out.
+- `usePortariaLabel(portaria)`: "Ouverte de 7h00 à 22h00" / "Portaria 24h/24" / remote / none, times through `formatTime`.
+- Maison › "L'immeuble" shows only what the building has (front desk, getting in, laundry, gourmet, amenities); a building with nothing filled hides the section. Amenities merge the site listing (`apartments.amenities`) with the team's extras; AC and balcony say "Dans l'appartement".
+
 ## Common Issues
 ### "button cannot be a descendant of button" (web console)
 Cause: a `ListRow` with `onPress` whose `accessory` contains another pressable. Solution: a row is either pressable OR has action buttons in its accessory, never both.

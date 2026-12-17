@@ -3,6 +3,7 @@ import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { CodeRow, usePortariaLabel } from '@/components/building-ui';
 import { HubGrid, HubTile } from '@/components/hub-tile';
 import { Icon, type IconName } from '@/components/icon';
 import { ListGroup, ListRow } from '@/components/list';
@@ -12,6 +13,8 @@ import { AppText, Card, PressableScale } from '@/components/ui';
 import { TapTarget } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
+import { bhToday } from '@/lib/bh-time';
+import { hasBuilding } from '@/lib/building';
 import { useChores, useChoreStatus } from '@/lib/chores';
 import { canRate, formatLongDate, pastCleanings, upcomingCleanings } from '@/lib/cleaning';
 import { useBalanceLabel, useExpenses } from '@/lib/expenses';
@@ -36,6 +39,19 @@ export default function MaisonScreen() {
   const { reload: reloadChores } = useChores();
   const balance = useBalanceLabel();
   const choreStatus = useChoreStatus();
+  const b = t.apartment.building;
+  const { building } = apartment;
+  const portariaLabel = usePortariaLabel(building.portaria);
+  // Electronic lock without the code: the server sends it from a week before move-in to move-out. Before that the
+  // team can send it; after move-out the door isn't the student's any more, so the row goes away.
+  const askDoorCode = building.access?.door === 'code' && !building.access.doorCode && contract.moveOut >= bhToday();
+  const amenityNames = [...building.amenities, ...building.inApartment]
+    .map((a, i) => (i ? b.amenity[a].toLowerCase() : b.amenity[a]))
+    .join(', ');
+  const openBuilding = () => {
+    trackAction('open_building');
+    router.push('/apartment/building' as Href);
+  };
 
   async function copy(value: string, message: string) {
     await Clipboard.setStringAsync(value);
@@ -123,6 +139,35 @@ export default function MaisonScreen() {
                 )
               }
             />
+            {/* Door and gate codes (owner, 2026-12-17: "temos que pôr o código pro cara poder acessar"). */}
+            {building.access?.doorCode && (
+              <CodeRow
+                title={b.doorCode}
+                code={building.access.doorCode}
+                onCopy={(code) => {
+                  trackAction('copy_door_code');
+                  copy(code, b.codeCopied);
+                }}
+              />
+            )}
+            {askDoorCode && (
+              <ListRow
+                icon="lock"
+                title={b.doorCode}
+                subtitle={b.codeAsk}
+                onPress={() => openWhatsApp('maison_door_code', b.codeAskMessage)}
+              />
+            )}
+            {building.access?.gateCode && (
+              <CodeRow
+                title={b.gateCode}
+                code={building.access.gateCode}
+                onCopy={(code) => {
+                  trackAction('copy_door_code');
+                  copy(code, b.codeCopied);
+                }}
+              />
+            )}
             {/* Where the bins are (owner, 2026-11-27): always here; without the info, the row asks the team. */}
             <ListRow
               icon="trash"
@@ -169,6 +214,48 @@ export default function MaisonScreen() {
           )}
         </HubGrid>
       </Section>
+      {/* The building (owner, 2026-12-17): only what this apartment has; each row opens the building page. */}
+      {hasBuilding(building) && (
+        <Section title={b.section} subtitle={b.sectionHint}>
+          <Card style={styles.listCard}>
+            <ListGroup inset>
+              {building.portaria && (
+                <ListRow icon="door" title={b.portaria} subtitle={portariaLabel ?? undefined} onPress={openBuilding} />
+              )}
+              {building.access?.how && (
+                <ListRow
+                  icon="key"
+                  title={b.access}
+                  subtitle={building.access.door ? (building.access.door === 'code' ? b.doorLock : b.doorKey) : undefined}
+                  onPress={openBuilding}
+                />
+              )}
+              {building.laundry && (
+                <ListRow
+                  icon="laundry"
+                  title={b.laundry}
+                  subtitle={b.laundryWhere[building.laundry.where]}
+                  onPress={openBuilding}
+                />
+              )}
+              {building.gourmet && (
+                <ListRow
+                  icon="grill"
+                  title={building.gourmet.name?.[lang] || b.gourmet}
+                  subtitle={building.gourmet.bookable ? b.gourmetBook : b.gourmetWithBuilding}
+                  onPress={
+                    building.gourmet.bookable ? () => router.push('/requests/gourmet' as Href) : openBuilding
+                  }
+                />
+              )}
+              {!!amenityNames && (
+                <ListRow icon="sparkles" title={b.amenities} subtitle={amenityNames} onPress={openBuilding} />
+              )}
+            </ListGroup>
+          </Card>
+        </Section>
+      )}
+
       {/* TODO: "À l’immeuble" hidden for now (owner, 2026-11-27): visitors and then packages ("oculte a parte de
           packages"). The screens stay in the app (house/visitors, house/packages); a package notice still opens its page. */}
 
