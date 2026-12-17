@@ -9,6 +9,11 @@ Rodar na pasta do app, com `npx eas-cli@latest` (o projeto usa npm; não precisa
 `eas update:configure` reescrevem o `app.json` inteiro; conferir o diff antes de commitar. Falta: conta da Apple
 aprovada (primeiro `eas build -p ios`), Firebase para o push no Android, primeiro build.
 
+**17/12/2026 (Android primeiro, a conta da Play está pronta):** guia do Play Console em [google-play.md](google-play.md)
+(ordem dos passos, declarações, ficha em FR/EN/PT, conta de demonstração). `app.config.js` põe o
+`google-services.json` no build só quando ele existe; `AD_ID` bloqueado no `app.json`. O primeiro build Android tem
+de ser interativo: o EAS só gera a chave de envio (keystore) com alguém confirmando.
+
 O que já está pronto no repositório: `eas.json` (perfis `development`, `preview`, `production`),
 `app.json` (permissões enxutas, manifesto de privacidade do iOS, criptografia isenta, ícone adaptativo do Android,
 `runtimeVersion` para o EAS Update, plugin de notificações) e o código de push (`src/lib/push.ts`,
@@ -67,10 +72,10 @@ A chave (.p8) fica guardada no EAS; não colocar no repositório.
 
 **Android (FCM V1).**
 1. No Firebase, criar o projeto e um app Android com o pacote `br.cheztoibh.app`; baixar o `google-services.json`.
-2. Pôr o arquivo no build: o mais simples é uma variável do EAS do tipo arquivo
+2. Pôr o arquivo no build por uma variável do EAS do tipo arquivo
    (`npx eas-cli@latest env:create --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --environment production --visibility secret`,
-   repetir para `preview`) e, no `app.json`, `"android": { "googleServicesFile": "./google-services.json" }`
-   trocado por um `app.config.js` que lê `process.env.GOOGLE_SERVICES_JSON` (ou commitar o arquivo, que não é segredo forte).
+   repetir para `preview`). O `app.config.js` já lê `GOOGLE_SERVICES_JSON` (ou um `google-services.json` na raiz,
+   fora do Git pelo `.gitignore`); sem nenhum dos dois o build sai sem push no Android.
 3. Firebase → Configurações do projeto → Contas de serviço → gerar chave privada (JSON) e enviar ao EAS:
    `npx eas-cli@latest credentials -p android` → Google Service Account → "FCM V1".
 
@@ -124,6 +129,8 @@ Depois, no App Store Connect → TestFlight → "Testes internos": criar o grupo
 
 ## 6. Google Play (teste interno)
 
+Passo a passo completo, com as respostas das declarações e a ficha da loja: [google-play.md](google-play.md).
+
 1. Criar o app no Play Console (nome, idioma padrão, "app" gratuito).
 2. **O primeiro AAB tem de ser enviado à mão** no Play Console (Testes → Teste interno → Criar versão).
 3. Para os próximos: criar uma conta de serviço no Google Cloud com acesso ao Play Console, baixar a chave JSON e
@@ -142,8 +149,8 @@ com código nativo, ícone): subir `version` no `app.json` e fazer build novo.
 
 ## 8. Fichas das lojas (o que vão perguntar)
 
-- **Política de privacidade**: `https://housing.cheztoibh.com.br/app/privacidade` (rascunho em `docs/legal/`, página no site na
-  branch `app/painel-do-app`; publicar só depois da revisão jurídica e confirmar o domínio que serve a página).
+- **Política de privacidade**: `https://housing.cheztoibh.com.br/app/privacidade` (no ar desde 10/11/2026; texto em
+  `src/content/appLegal.ts` do site, revisão jurídica depois como atualização).
 - **Exclusão de conta** (Google Play): `https://housing.cheztoibh.com.br/app/excluir-conta`; no app: Profil › Supprimer mon compte.
 - **Conta de demonstração** para a revisão da Apple e do Google: o app só abre com login. Criar um aluno de teste com
   estadia ativa no banco de produção (ou apontar o build de revisão para o appctbh) e informar e-mail e senha no

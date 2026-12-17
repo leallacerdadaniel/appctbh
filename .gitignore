@@ -44,3 +44,6 @@ example
 
 # Supabase CLI local state
 supabase/.temp/
+
+# Firebase (push no Android): vai ao EAS como variável de arquivo, não ao Git
+google-services.json
