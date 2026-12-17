@@ -4,6 +4,11 @@ Guia para o Daniel pôr o app no teste interno do Google Play e deixar a ficha p
 Tudo aqui é feito no Play Console (play.google.com/console) com a conta Google da Chez Toi, a da organização
 CHEZ TOI BH. O passo a passo do EAS está em [eas-setup.md](eas-setup.md).
 
+**Estado em 17/12/2026:** passos 1 e 3 feitos. URL da produção no EAS (preview e production), chave de envio criada
+e guardada no EAS, e o primeiro **.aab pronto**: versão 1.0.0 (3), sem push no Android (o Daniel deixou o Firebase
+para depois), build `0fc0eb04-2977-4fd7-b97a-0573f57ead49` em expo.dev › projeto `chez-toi-bh` › Builds. O EAS guarda
+o arquivo até 16/01/2027. O build 1.0.0 (2) falhou no lint do Android (traduções do iOS no `locales/fr.json`, corrigido).
+
 ## Na ordem
 
 | # | Quem | O quê | Trava o quê |
