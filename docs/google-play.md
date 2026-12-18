@@ -15,7 +15,14 @@ pelo Daniel; **teste interno no ar** com o versionCode 4 (versão "1.0.0 (1)" na
 "CHEZ TOI APP testers" (2 pessoas; o link de participação sai em Teste interno › Testadores › Copiar link).
 As 12 tarefas de configuração do painel estão feitas: o Daniel fez as declarações (seções 3, 5 e 6) e o Claude
 fechou a ficha da loja em fr-FR, en-US e pt-BR (seção 4) em 18/12. Até a primeira revisão, quem testa vê o nome
-provisório "br.cheztoibh.app (unreviewed)". Falta a produção (seção 8), só com o ok do Daniel.
+provisório "br.cheztoibh.app (unreviewed)".
+
+**Produção enviada para revisão em 18/12/2026, com o ok do Daniel:** versão de produção com o versionCode 4
+(nome "4 (1.0.0)", notas da versão em fr-FR, en-US e pt-BR, lançamento completo), em 177 países e regiões mais
+o resto do mundo. As 14 mudanças (produção, ficha nas três línguas e as declarações) estão em "Alterações em
+análise" na Visão geral da publicação. O Google fala em até 7 dias. A publicação gerenciada está desligada: o app
+entra na loja sozinho quando for aprovado. Na hora do envio a Play pediu também a declaração de **ID de
+publicidade**, respondida "Não" (Política › Conteúdo do app; o `app.json` bloqueia o `AD_ID`).
 
 ## Na ordem
 
@@ -355,7 +362,7 @@ Testar e lançar › Configuração › Integridade do app), não o da chave de 
   dias (a regra é das contas pessoais criadas depois de 13/11/2023); se o Painel da Play mostrar "Solicitar acesso
   à produção", a regra valeu e é preciso o teste fechado. A primeira revisão de um app novo pode levar vários dias:
   para os alunos terem o app em 01/01/2027, enviar a produção até uns 22/12.
-  Em 18/12 o Painel mostrava "Criar e publicar uma versão" sem "Solicitar acesso à produção", e o botão "Enviar app
+  **Feito em 18/12/2026** (ver o topo). Em 18/12 o Painel mostrava "Criar e publicar uma versão" sem "Solicitar acesso à produção", e o botão "Enviar app
   para revisão" da Visão geral da publicação ficava travado até existir uma versão de produção (o teste interno não
   passa por revisão). Os passos: Produção › Países e regiões (os alunos instalam ainda na França, então não deixar
   só o Brasil) › Criar nova versão › "Adicionar da biblioteca" o versionCode 4 › notas da versão em fr-FR, en-US e
