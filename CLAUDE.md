@@ -43,7 +43,7 @@ próprio artefato).
 | 4 (parte) | Painel: preços dos extras e 11 telas do "App do aluno" | **No ar no site desde 13/11/2026** (`main` do site no commit `db965fd0`, publicada pelo Lovable); as 13 telas conferidas no ar com o login da equipe, sem gravar nada |
 | Revisões V2 | Segurança, design e tour, lojas | **Feito no desenvolvimento (09/11/2026, noite)**: 021 (limites atômicos, grants, exclusão numa transação), as 9 funções republicadas, tour refeito, ajustes de UX, `app.json`/`eas.json`, abertura animada; resumo em `docs/v2-app-chez-toi.html` |
 | 9 (parte) | Push | **Servidor pronto no desenvolvimento (09/11/2026)**: 022 + função `app-push` + `src/lib/push.ts`; chega ao celular só com build nativo, chave APNs e Firebase (`docs/eas-setup.md`) |
-| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: .aab Android 1.0.0 (4) pronto no EAS em 17/12/2026, com a produção, push pelo Firebase `chez-toi-bh-app-69e21` e a conta de demonstração; falta o Daniel criar o app na Play e subir o .aab, ver `docs/google-play.md`; Apple em análise) |
+| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: .aab Android 1.0.0 (4) pronto no EAS em 17/12/2026, com a produção, push pelo Firebase `chez-toi-bh-app-69e21` e a conta de demonstração; em 18/12/2026 o teste interno da Play está no ar com esse .aab, as 12 tarefas do painel feitas e a ficha da loja em FR/EN/PT; falta a produção, só com o ok do Daniel, ver `docs/google-play.md`; Apple em análise) |
 
 ## Onde mora cada coisa (08/11/2026)
 
