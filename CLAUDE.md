@@ -378,8 +378,11 @@ próprio artefato).
   `apartment_arrivals.responsible` e aniversário apagado junto com o cliente (`student_birthdays` ON DELETE CASCADE), e as
   funções `student-panel-auth` e `sync-arrival-calendar` publicadas pelo CLI a partir da `main` do site
   (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
-  raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
-  GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
+  raiz do repositório do site). **Desde 19/12/2026 o Lovable publica as funções que chegam pela `main`:** às 16:57 UTC, um
+  minuto depois de receber os PRs #45 e #46, ele publicou de novo as 40 funções do site de uma vez (as `app-*` do app
+  ficam de fora). Então merge na `main` = funções na produção: só vai para a `main` o que pode ir para a produção, e uma
+  função publicada pelo CLI a partir de outra branch volta para a versão da `main` no próximo sync. Migrações: não visto;
+  conferir a produção depois de merge com `supabase/migrations`.
 - **Assinatura pelo D4Sign no site** (11/12/2026, pedido do Daniel; guia em `docs/d4sign.md` do site): branch
   `contratos/d4sign` (worktree `../chez-toi-bh-d4sign`, sem upstream). Contrato com a conferência "pronto" vai para o D4Sign
   pelo botão "Assinar" da lista de arquivos gerados (estudantes ou proprietário + o grupo da equipe no D4Sign); o webhook
@@ -419,7 +422,8 @@ próprio artefato).
   commits `9cd77938` e `e7a2da41`, sem push). **Na produção desde 19/12/2026, com o ok do Daniel:** o SQL
   `supabase/aplicadas/2026-12-19_d4sign_todos_os_documentos.sql` (versão 20261219162619) e as funções `d4sign` e
   `d4sign-webhook`; a primeira leitura (pg_cron, 13h30) usou 1 chamada e trouxe 257 documentos (6 aguardando
-  assinatura, 5 deles criados direto no D4Sign; a conta tem também o cofre "CLRD", com 1). A tela espera o push e o Lovable.
+  assinatura, 5 deles criados direto no D4Sign; a conta tem também o cofre "CLRD", com 1). A tela entrou na `main` pelo PR #45 e foi publicada no
+  Lovable em 19/12/2026 (conferida no JavaScript do site).
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
@@ -483,8 +487,8 @@ próprio artefato).
   publicada no Lovable em 19/12. Respostas do Daniel (19/12/2026): a data do pagamento e o "já saiu" podem ir sozinhos
   (quando o site enviar); primeiro pagamento na véspera da entrada (costuma bater com o contrato); a equipe sempre clica em
   "Confirmar repasses"; **nenhum valor no rascunho** (nem o lançado, nem descontos: o contexto não leva valor à IA); cada
-  apto tem o telefone do proprietário. O ajuste do valor está na branch `whatsapp/proprietarios-ajustes` do site
-  (worktree `../chez-toi-bh-proprietarios`, commit `b7e7731e`, sem push; a `whatsapp-ia` da produção ainda é a v16).
+  apto tem o telefone do proprietário. O ajuste do valor entrou na `main` do site pelo PR #46 e na produção
+  com a `whatsapp-ia` v18 (publicada pelo Lovable, igual ao commit `b7e7731e`).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
