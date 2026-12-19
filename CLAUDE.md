@@ -326,8 +326,8 @@ próprio artefato).
   (`BuildingRules` em `src/components/building-ui.tsx`); Ménage mostra "Comment ça se passe" e esconde a lista de produtos
   quando eles ficam no apto. A Charlotte e a IA do WhatsApp (trechos `[predio]` e `[faxina]`) leem. Apto de teste do dev
   com dados. Na produção em 19/12/2026, com o ok do Daniel: `whatsapp-ia` v16, `read-apartment-message` v4 e
-  `app-assistant` v20 (também no dev). Site: branch `whatsapp/jeito-de-atender` (worktree `../chez-toi-bh-atendimento`,
-  commit `9e4783b0` e o merge `18b13a5f`), à espera do push, do PR e do Lovable.
+  `app-assistant` v20 (também no dev). Site: na `main` pelo PR #44 (merge `fede2beb`), publicado no Lovable em 19/12/2026
+  (conferido no JavaScript do site).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
@@ -480,9 +480,11 @@ próprio artefato).
   (`apartment_owner_info`) está pronto e testado, mas o webhook ainda não usa. Na produção em 19/12/2026, com o ok do
   Daniel: `supabase/aplicadas/2026-12-17_whatsapp_proprietarios.sql` (`wa_ai_runs.audience` e `can_send_alone`, motivos
   `contract`, `legal`, `upset`, `students`) e a `whatsapp-ia` v16; a tela entrou na `main` do site pelo PR #43 e foi
-  publicada no Lovable em 19/12. Perguntas abertas ao Daniel: a IA pode dizer sozinha a data do pagamento e "já saiu"?
-  o primeiro pagamento é na véspera da entrada ou no início do contrato? a equipe sempre confirma os repasses? um
-  telefone de proprietário por apto?
+  publicada no Lovable em 19/12. Respostas do Daniel (19/12/2026): a data do pagamento e o "já saiu" podem ir sozinhos
+  (quando o site enviar); primeiro pagamento na véspera da entrada (costuma bater com o contrato); a equipe sempre clica em
+  "Confirmar repasses"; **nenhum valor no rascunho** (nem o lançado, nem descontos: o contexto não leva valor à IA); cada
+  apto tem o telefone do proprietário. O ajuste do valor está na branch `whatsapp/proprietarios-ajustes` do site
+  (worktree `../chez-toi-bh-proprietarios`, commit `b7e7731e`, sem push; a `whatsapp-ia` da produção ainda é a v16).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
