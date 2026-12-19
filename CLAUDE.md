@@ -415,8 +415,10 @@ próprio artefato).
   aviso do cofre (Webhook 2.0, um endereço só por cofre, sem como apagar) traz as assinaturas dos documentos criados
   direto no D4Sign. **Pede o Webhook 2.0 ligado na conta** (Opções da conta › Dev (API) › Webhook): os avisos de 11 a
   17/12 chegaram no formato 1.0. Branch `contratos/d4sign-todos` do site (worktree `../chez-toi-bh-d4sign-todos`,
-  commit `9cd77938`, sem push); o SQL `supabase/aplicadas/2026-12-19_d4sign_todos_os_documentos.sql` e as funções
-  ainda não foram para a produção.
+  commits `9cd77938` e `e7a2da41`, sem push). **Na produção desde 19/12/2026, com o ok do Daniel:** o SQL
+  `supabase/aplicadas/2026-12-19_d4sign_todos_os_documentos.sql` (versão 20261219162619) e as funções `d4sign` e
+  `d4sign-webhook`; a primeira leitura (pg_cron, 13h30) usou 1 chamada e trouxe 257 documentos (6 aguardando
+  assinatura, 5 deles criados direto no D4Sign; a conta tem também o cofre "CLRD", com 1). A tela espera o push e o Lovable.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
