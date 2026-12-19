@@ -10,6 +10,20 @@ criada e guardada no EAS, Firebase com push (seção 7), conta de demonstração
 arquivo até 16/01/2027). Não usar os anteriores: o 1.0.0 (2) falhou no lint do Android (traduções do iOS no
 `locales/fr.json`, corrigido) e o 1.0.0 (3) não tem push nem entra com a conta de demonstração.
 
+**Estado em 18/12/2026:** passos 1 a 9 feitos, menos a produção. App "CHEZ TOI BH App" (`br.cheztoibh.app`) criado
+pelo Daniel; **teste interno no ar** com o versionCode 4 (versão "1.0.0 (1)" na Play, 17/12 19:46) e a lista
+"CHEZ TOI APP testers" (2 pessoas; o link de participação sai em Teste interno › Testadores › Copiar link).
+As 12 tarefas de configuração do painel estão feitas: o Daniel fez as declarações (seções 3, 5 e 6) e o Claude
+fechou a ficha da loja em fr-FR, en-US e pt-BR (seção 4) em 18/12. Até a primeira revisão, quem testa vê o nome
+provisório "br.cheztoibh.app (unreviewed)".
+
+**Produção enviada para revisão em 18/12/2026, com o ok do Daniel:** versão de produção com o versionCode 4
+(nome "4 (1.0.0)", notas da versão em fr-FR, en-US e pt-BR, lançamento completo), em 177 países e regiões mais
+o resto do mundo. As 14 mudanças (produção, ficha nas três línguas e as declarações) estão em "Alterações em
+análise" na Visão geral da publicação. O Google fala em até 7 dias. A publicação gerenciada está desligada: o app
+entra na loja sozinho quando for aprovado. Na hora do envio a Play pediu também a declaração de **ID de
+publicidade**, respondida "Não" (Política › Conteúdo do app; o `app.json` bloqueia o `AD_ID`).
+
 ## Na ordem
 
 | # | Quem | O quê | Trava o quê |
@@ -118,11 +132,31 @@ Gráficos (nesta pasta):
 
 - Ícone 512 × 512: [google-play/icone-512.png](google-play/icone-512.png)
 - Gráfico de destaque 1024 × 500: [google-play/grafico-de-destaque-1024x500.png](google-play/grafico-de-destaque-1024x500.png)
-- Capturas de tela do celular: de 2 a 8, em pé (9:16). Tirar no Android com a **conta de demonstração**, nunca com
-  a conta de um aluno de verdade (endereço, Wi-Fi e códigos aparecem na tela). Sugestão: Accueil, Maison,
-  Charlotte, Explorer › Voyages, Comunidade.
+- Capturas de tela do celular, prontas (17/12/2026): 8 por língua, 1080 × 1920 (9:16), JPEG, na ordem em que sobem:
+  Accueil, Explorer, Voyage (Ouro Preto), Maison, Charlotte, Portugais, Communauté, Ménage.
+  - Francês, para a ficha fr-FR: [google-play/capturas/fr/](google-play/capturas/fr/)
+  - Inglês, para a ficha en-US: [google-play/capturas/en/](google-play/capturas/en/)
+  - Português (pt-BR): o app não tem telas em português; subir as em inglês.
 
-Nome do app nas três línguas: `Chez Toi BH`.
+  Saíram da versão web do app com a **conta de demonstração** (Camille, dados fictícios do `appctbh`), nunca com a de
+  um aluno de verdade: endereço, Wi-Fi e códigos aparecem na tela (os códigos e a senha do Wi-Fi ficam escondidos).
+  A foto e o endereço do apê de teste são os de um apartamento da vitrine pública do site. Para refazer: o app web no
+  `appctbh` (`npx expo start --web --no-dev --minify` com `EXPO_PUBLIC_APP_API_URL` do dev), tela de 432 × 768 com
+  densidade 2,5, sessão e primeira abertura gravadas no `localStorage` (`ctbh.session` com `testAccount: true`,
+  `ctbh.lang`, regras, permissões, tour e ciência da Charlotte já vistos).
+
+Nome do app nas três línguas: `Chez Toi BH`. O Daniel escolheu `CHEZ TOI BH App`, e é esse que está na Play.
+
+**Feito em 18/12/2026:** a ficha tem as três línguas (Gerenciar idiomas › en-US e pt-BR), com o mesmo nome, as
+descrições abaixo e as 8 capturas na ordem (fr-FR com as francesas; en-US e pt-BR com as inglesas, que estão na
+Biblioteca de recursos da Play). Na etapa Avaliação, a **Declaração de recursos de IA** ficou "Não rotular
+recursos", com o ok do Daniel: as capturas são telas reais do app, o ícone é o logo e o gráfico de destaque foi
+montado do logo, sem gerador de imagem. Salvar a ficha não manda para revisão: as mudanças esperam em Visão geral
+da publicação.
+
+Dicas do Play Console: subir várias capturas de uma vez faz elas entrarem na ordem em que terminam de carregar;
+subir uma por vez, ou anexar pela Biblioteca de recursos na ordem. Numa língua nova, a primeira captura enviada
+substitui as herdadas do francês.
 
 ### Français (fr-FR, padrão)
 
@@ -328,4 +362,12 @@ Testar e lançar › Configuração › Integridade do app), não o da chave de 
   dias (a regra é das contas pessoais criadas depois de 13/11/2023); se o Painel da Play mostrar "Solicitar acesso
   à produção", a regra valeu e é preciso o teste fechado. A primeira revisão de um app novo pode levar vários dias:
   para os alunos terem o app em 01/01/2027, enviar a produção até uns 22/12.
+  **Feito em 18/12/2026** (ver o topo). Em 18/12 o Painel mostrava "Criar e publicar uma versão" sem "Solicitar acesso à produção", e o botão "Enviar app
+  para revisão" da Visão geral da publicação ficava travado até existir uma versão de produção (o teste interno não
+  passa por revisão). Os passos: Produção › Países e regiões (os alunos instalam ainda na França, então não deixar
+  só o Brasil) › Criar nova versão › "Adicionar da biblioteca" o versionCode 4 › notas da versão em fr-FR, en-US e
+  pt-BR › Avançar › Salvar › Visão geral da publicação › Enviar app para revisão. Com a **publicação gerenciada**
+  desativada (como está), o app entra na loja sozinho assim que o Google aprovar; ligada, espera o Daniel clicar em
+  Publicar. A conta de demonstração precisa da estadia de teste válida durante a revisão (datas do `appctbh`), e no
+  `appctbh` a Charlotte não responde enquanto a `ANTHROPIC_API_KEY` do dev estiver recusada.
 - **Atualizações só de JavaScript:** `eas update` no canal `production` (eas-setup.md, seção 7).
