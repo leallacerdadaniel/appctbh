@@ -409,6 +409,14 @@ próprio artefato).
   fixa (4 pessoas); a tela também (o Daniel publicou a branch e o Lovable em 11/12, conferido no JavaScript do site).
   Falta testar com um estudante se `docauth` e `foreign` funcionam juntos. Logo e remetente dos
   e-mails: no D4Sign, por cofre (Opções do cofre › Editar logomarca ou remetente); não há campo na API.
+  **Todos os documentos da conta** (19/12/2026, pedido do Daniel: "não só os que enviamos, mas todos"): aba "Todos no
+  D4Sign" em Assinaturas. A função lê a lista (`GET /documents`, 500 por chamada) uma vez por dia e guarda em
+  `d4sign_documents` (nome, cofre, fase; sem datas nem quem assinou); "Ver quem falta" usa 1 chamada por documento; o
+  aviso do cofre (Webhook 2.0, um endereço só por cofre, sem como apagar) traz as assinaturas dos documentos criados
+  direto no D4Sign. **Pede o Webhook 2.0 ligado na conta** (Opções da conta › Dev (API) › Webhook): os avisos de 11 a
+  17/12 chegaram no formato 1.0. Branch `contratos/d4sign-todos` do site (worktree `../chez-toi-bh-d4sign-todos`,
+  commit `9cd77938`, sem push); o SQL `supabase/aplicadas/2026-12-19_d4sign_todos_os_documentos.sql` e as funções
+  ainda não foram para a produção.
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
