@@ -325,8 +325,9 @@ próprio artefato).
   mensagem; a Base do WhatsApp conta "Regras do prédio" como vindo do app. App: L'immeuble e Règles mostram as regras
   (`BuildingRules` em `src/components/building-ui.tsx`); Ménage mostra "Comment ça se passe" e esconde a lista de produtos
   quando eles ficam no apto. A Charlotte e a IA do WhatsApp (trechos `[predio]` e `[faxina]`) leem. Apto de teste do dev
-  com dados; `app-assistant` publicada no dev. Site: branch `whatsapp/jeito-de-atender` (worktree
-  `../chez-toi-bh-atendimento`, sem push).
+  com dados. Na produção em 19/12/2026, com o ok do Daniel: `whatsapp-ia` v16, `read-apartment-message` v4 e
+  `app-assistant` v20 (também no dev). Site: branch `whatsapp/jeito-de-atender` (worktree `../chez-toi-bh-atendimento`,
+  commit `9e4783b0` e o merge `18b13a5f`), à espera do push, do PR e do Lovable.
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
@@ -472,9 +473,16 @@ próprio artefato).
   "vous", aluguel sempre no dia 1, taxa de adesão de R$ 800, desconto só caso a caso, aviso prévio só no contrato,
   roupa de cama e toalhas lavadas na saída). Na produção em 17/12, com o ok do Daniel: as instruções da `whatsapp-ia`
   com o tom da equipe e 12 respostas da casa (`wa_kb_items.source = 'conversas'`, "das conversas, revisar" na tela;
-  `supabase/aplicadas/2026-12-17_whatsapp_respostas_das_conversas.sql` do site). Modo proprietário (a IA escreve o
-  rascunho e a equipe manda) em andamento na branch `whatsapp/proprietarios` do site (worktree
-  `../chez-toi-bh-proprietarios`).
+  `supabase/aplicadas/2026-12-17_whatsapp_respostas_das_conversas.sql` do site). **Modo proprietário** (a IA escreve o
+  rascunho e a equipe manda; desenho em `docs/superpowers/specs/2026-12-17-whatsapp-proprietarios-design.md` do site):
+  por enquanto só no "Testar a IA" (estudante ou proprietário inventado, com o cenário do pagamento do mês); a
+  `whatsapp-ia` recebe `mode: "owner"` e desvia para `whatsapp-ia/owner.ts`; reconhecer o proprietário pelo telefone
+  (`apartment_owner_info`) está pronto e testado, mas o webhook ainda não usa. Na produção em 19/12/2026, com o ok do
+  Daniel: `supabase/aplicadas/2026-12-17_whatsapp_proprietarios.sql` (`wa_ai_runs.audience` e `can_send_alone`, motivos
+  `contract`, `legal`, `upset`, `students`) e a `whatsapp-ia` v16; a tela entrou na `main` do site pelo PR #43 e foi
+  publicada no Lovable em 19/12. Perguntas abertas ao Daniel: a IA pode dizer sozinha a data do pagamento e "já saiu"?
+  o primeiro pagamento é na véspera da entrada ou no início do contrato? a equipe sempre confirma os repasses? um
+  telefone de proprietário por apto?
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.
