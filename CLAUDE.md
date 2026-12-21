@@ -487,7 +487,9 @@ próprio artefato).
   publicada no Lovable em 19/12. Respostas do Daniel (19/12/2026): a data do pagamento e o "já saiu" podem ir sozinhos
   (quando o site enviar); primeiro pagamento na véspera da entrada (costuma bater com o contrato); a equipe sempre clica em
   "Confirmar repasses"; **nenhum valor no rascunho** (nem o lançado, nem descontos: o contexto não leva valor à IA); cada
-  apto tem o telefone do proprietário. O ajuste do valor entrou na `main` do site pelo PR #46 e na produção
+  apto tem o telefone do proprietário; o pedido dos dados do proprietário para o contrato é sempre rascunho (21/12; o
+  código já fazia assim, o guia e o desenho mudaram na branch `whatsapp/dados-do-contrato` do site, commit `f4a9c837`,
+  sem push). O ajuste do valor entrou na `main` do site pelo PR #46 e na produção
   com a `whatsapp-ia` v18 (publicada pelo Lovable, igual ao commit `b7e7731e`).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
