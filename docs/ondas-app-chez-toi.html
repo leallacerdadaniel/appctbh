@@ -148,14 +148,14 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,32px);l
 .rodape b{color:var(--ink);font-weight:600}
 </style>
 
-<script id="estado" type="application/json">{"feitos": ["w0", "w0-0", "w0-1", "w0-2", "w0-3", "w0-4", "w0-5", "w0-6", "w0-7", "w0-8", "w0-9", "w1-0", "w1-1", "w1-2", "w1-3", "w1-4", "w1-8", "w2-0", "w2-1", "w2-6", "w1-5", "w1-6", "w3-0", "w3-2", "w5-0", "w5-5", "w5-6", "w5-9", "w7-0", "w8-0", "w8-1", "w8-2", "w8-3", "w11-1", "w1-9", "w4-6", "w4-9", "w4-10"]}</script>
+<script id="estado" type="application/json">{"feitos": ["w0", "w0-0", "w0-1", "w0-2", "w0-3", "w0-4", "w0-5", "w0-6", "w0-7", "w0-8", "w0-9", "w1-0", "w1-1", "w1-2", "w1-3", "w1-4", "w1-8", "w2-0", "w2-1", "w2-6", "w1-5", "w1-6", "w3-0", "w3-2", "w5-0", "w5-5", "w5-6", "w5-9", "w7-0", "w8-0", "w8-1", "w8-2", "w8-3", "w11-1", "w1-9", "w4-6", "w4-9", "w4-10", "w17-1", "w17-3", "w17-4"]}</script>
 
 <header class="faixa gutter">
   <div class="miolo">
     <p class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5 16 6l11 9.5V27a1 1 0 0 1-1 1h-6.5v-7.5h-7V28H6a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>Chez Toi BH</p>
     <h1>Do app demo ao app que nenhum estudante quer largar</h1>
     <p class="lead">Dezenove ondas, na ordem em que as dependências mandam. O painel mora no site da Chez Toi e alimenta o perfil de cada morador; o app lê o mesmo banco. Marque as caixas conforme andar: o que você marcar fica salvo para todo mundo que abrir este link.</p>
-    <div class="meta"><span>Expo SDK 58 e Expo Router</span><span>Supabase da Chez Toi</span><span>Painel no site (Lovable)</span><span>iOS e Android</span><span id="atualizado">Atualizado em 27/11/2026 às 20:06</span></div>
+    <div class="meta"><span>Expo SDK 58 e Expo Router</span><span>Supabase da Chez Toi</span><span>Painel no site (Lovable)</span><span>iOS e Android</span><span id="atualizado">Atualizado em 28/12/2026 às 17:29</span></div>
     <!-- span#atualizado: dia e hora da última atualização deste arquivo, horário de Brasília.
          Toda vez que este HTML mudar, o carimbo muda junto, antes de republicar. -->
   </div>
@@ -527,11 +527,11 @@ const ONDAS = [
   {n:17, fase:"Fase 5 · Lojas", t:"Pré-requisitos das lojas", tags:[["loja","lojas"],["voce","você faz"]],
    por:"As contas e os textos legais levam dias para aprovar. Dá para começar em paralelo com a fase 2.",
    itens:[
-     "Contas Apple Developer e Google Play em nome da Chez Toi, como organização (D-U-N-S; páginas de cadastro abertas em 09/11/2026)",
-     "Build pelo EAS, com ícone, splash e nome nas lojas (configuração pronta em 09/11/2026: ícone do Android com o logo, splash com o mapa de Minas e abertura animada, permissões limpas; falta o primeiro build)",
-     "Política de privacidade e termos em francês, inglês e português, cobrindo documentos de estrangeiros (rascunhos em 09/11/2026 em <code>docs/legal/</code> e nas páginas <code>/app/privacidade</code> e <code>/app/excluir-conta</code> da branch do site; falta a revisão jurídica e os dados da empresa)",
-     "Manifesto de privacidade do iOS e declaração de dados do Google (manifesto do iOS pronto em 09/11/2026; a declaração do Google se preenche no Play Console)",
-     "Conta de demonstração para a revisão das lojas",
+     "Contas Apple Developer e Google Play em nome da Chez Toi, como organização (a da Play ficou pronta em 17/12/2026; a da Apple segue em análise em 28/12/2026, então o app do iPhone saiu provisoriamente na conta da Coutinho Lacerda, para passar à Chez Toi por App Transfer)",
+     "Build pelo EAS, com ícone, splash e nome nas lojas (Android 1.0.0 (4) em 17/12/2026 e iPhone 1.0.0 (2) em 28/12/2026, os dois ligados à produção)",
+     "Política de privacidade e termos em francês, inglês e português, cobrindo documentos de estrangeiros (páginas <code>/app/privacidade</code> e <code>/app/excluir-conta</code> no ar no site desde 10/11/2026, com o texto final; a revisão jurídica vem depois, como atualização)",
+     "Manifesto de privacidade do iOS e declaração de dados do Google (manifesto pronto em 09/11/2026; Segurança dos dados na Play em 18/12/2026 e Privacidade do app na Apple em 28/12/2026)",
+     "Conta de demonstração para a revisão das lojas (<code>demo@appctbh.test</code>, a Camille do apê de teste, nas duas lojas desde 17/12/2026; a Charlotte responde nela com a chave nova desde 28/12/2026)",
      "Pagamento fora do app, por Pix e conta (DECISÃO-3)"
    ],
    pronto:"o app passa na revisão da Apple e do Google na primeira tentativa."},
@@ -539,8 +539,8 @@ const ONDAS = [
   {n:18, t:"Publicar e operar", tags:[["loja","lojas"],["infra","infra"]],
    por:"Depois de publicado, o app precisa sobreviver à virada de semestre, quando uma turma sai e outra chega.",
    itens:[
-     "TestFlight e teste interno com a equipe e um grupo de alunos",
-     "Publicação nas duas lojas",
+     "TestFlight e teste interno com a equipe e um grupo de alunos (teste interno da Play no ar desde 18/12/2026; TestFlight ainda não montado)",
+     "Publicação nas duas lojas (Play: produção enviada para a revisão do Google em 18/12/2026; Apple: versão 1.0.0 enviada para a revisão em 28/12/2026 às 17h28; as duas entram na loja sozinhas quando aprovadas)",
      "Monitoramento de erros e de uso",
      "Atualizações pelo ar (EAS Update) (versão de runtime e canais no <code>eas.json</code> em 09/11/2026; falta o <code>eas update:configure</code>)",
      "Rotina de virada de semestre: arquivar quem saiu e convidar a nova turma"
