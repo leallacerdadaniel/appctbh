@@ -492,7 +492,7 @@ function WelcomeChecklist({
 function WeekSection() {
   const theme = useTheme();
   const { t, lang } = useI18n();
-  const { contract, cleanings, payments, cleaner } = useHome();
+  const { contract, cleanings, payments } = useHome();
   const { state: requestsState } = useRequests();
 
   // Rent: from 3 days before the 1st (for the coming month), on the 1st, or when a month is late. Never earlier (v3).
@@ -544,7 +544,7 @@ function WeekSection() {
         subtitle={[
           t.home.cleaning,
           nextCleaning.time && formatTime(nextCleaning.time, lang),
-          cleaner && t.cleaner.with(cleaner.name.split(' ')[0]),
+          nextCleaning.cleaner && t.cleaner.with(nextCleaning.cleaner.split(' ')[0]),
         ]
           .filter(Boolean)
           .join(' · ')}

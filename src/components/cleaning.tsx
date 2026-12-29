@@ -17,11 +17,16 @@ import {
   daysUntil,
   formatLongDate,
   pastCleanings,
+  plannedCleanings,
   upcomingCleanings,
+  weekdayName,
   type CleaningVisit,
 } from '@/lib/cleaning';
 import { formatTime } from '@/lib/format';
 import { useHome } from '@/lib/home';
+
+/** Planned dates shown before "Voir les autres dates". */
+const PLANNED_SHOWN = 4;
 
 /** Upcoming / done visits in date order, with the next visit marked first. */
 export function CleaningVisits() {
@@ -29,14 +34,23 @@ export function CleaningVisits() {
   const { t, lang } = useI18n();
   const c = t.apartment.cleaning;
   const [tab, setTab] = useState<'upcoming' | 'done'>('upcoming');
-  const { cleanings, cleaningsToSchedule, contract } = useHome();
+  const [allPlanned, setAllPlanned] = useState(false);
+  const { cleanings, cleaningsToSchedule, contract, plannedCleanings: plannedDates } = useHome();
   // Older offline copies (before 2026-11-27) don't carry the count.
   const toSchedule = cleaningsToSchedule ?? 0;
-  const rhythm = contract.cleaningFrequency ? c.frequency[contract.cleaningFrequency] : null;
+  const day = weekdayName(contract.cleaningWeekday, lang);
+  const rhythm = contract.cleaningFrequency
+    ? [c.frequency[contract.cleaningFrequency], day && c.usualDay(day)].filter(Boolean).join(', ')
+    : null;
 
   const upcoming = upcomingCleanings(cleanings);
   const past = pastCleanings(cleanings);
   const visits = tab === 'upcoming' ? upcoming : past;
+  const planned = plannedCleanings(plannedDates);
+  const shown = allPlanned ? planned.dates : planned.dates.slice(0, PLANNED_SHOWN);
+  const hasPlanned = tab === 'upcoming' && (planned.late || planned.dates.length > 0);
+  // Cleanings past the last planned date: only a count.
+  const uncounted = toSchedule - planned.dates.length - (planned.late ? 1 : 0);
 
   function when(v: CleaningVisit) {
     const n = daysUntil(v.date);
@@ -76,7 +90,11 @@ export function CleaningVisits() {
                 key={v.date}
                 icon={v.status === 'done' ? 'checkCircle' : 'clock'}
                 title={capitalize(formatLongDate(v.date, lang))}
-                subtitle={isNext ? `${c.next} · ${when(v)}` : undefined}
+                subtitle={
+                  [isNext && `${c.next} · ${when(v)}`, v.cleaner && t.cleaner.with(v.cleaner.split(' ')[0])]
+                    .filter(Boolean)
+                    .join(' · ') || undefined
+                }
                 subtitleColor={isNext ? theme.brand : undefined}
                 value={v.time ? formatTime(v.time, lang) : undefined}
                 onPress={open ? () => router.push({ pathname: '/apartment/feedback', params: { id: v.id } }) : undefined}
@@ -105,15 +123,39 @@ export function CleaningVisits() {
             );
           })}
         </ListGroup>
-      ) : (
+      ) : hasPlanned ? null : (
         <AppText variant="callout" color={theme.textSecondary}>
           {tab === 'upcoming' && toSchedule > 0 ? c.toSchedule(toSchedule) : c.empty}
         </AppText>
       )}
-      {/* Dated visits listed above; the rest of the contract waits for the team to set a date on the site. */}
-      {tab === 'upcoming' && visits.length > 0 && toSchedule > 0 && (
+      {/* The usual dates of the contract (2026-12-29): the team confirms each one, and it moves to the list above. */}
+      {hasPlanned && (
+        <View style={{ gap: Spacing.sm }}>
+          <View style={{ gap: 2 }}>
+            <AppText style={{ fontFamily: Fonts.bodySemi }}>{c.plannedTitle}</AppText>
+            <AppText variant="caption" color={theme.textSecondary}>
+              {c.plannedHint}
+            </AppText>
+          </View>
+          <ListGroup inset>
+            {planned.late && <ListRow icon="clock" title={c.toConfirm} subtitle={c.toConfirmHint} />}
+            {shown.map((date) => (
+              <ListRow key={date} icon="calendar" muted title={c.around(formatLongDate(date, lang))} />
+            ))}
+          </ListGroup>
+          {planned.dates.length > shown.length && (
+            <Button
+              variant="plain"
+              label={c.morePlanned(planned.dates.length - shown.length)}
+              onPress={() => setAllPlanned(true)}
+            />
+          )}
+        </View>
+      )}
+      {/* The rest of the contract waits for the team to set a date on the site. */}
+      {tab === 'upcoming' && (visits.length > 0 || hasPlanned) && uncounted > 0 && (
         <AppText variant="caption" color={theme.textSecondary}>
-          {c.moreToSchedule(toSchedule)}
+          {c.moreToSchedule(uncounted)}
         </AppText>
       )}
     </Card>

@@ -328,6 +328,22 @@ próprio artefato).
   com dados. Na produção em 19/12/2026, com o ok do Daniel: `whatsapp-ia` v16, `read-apartment-message` v4 e
   `app-assistant` v20 (também no dev). Site: na `main` pelo PR #44 (merge `fede2beb`), publicado no Lovable em 19/12/2026
   (conferido no JavaScript do site).
+- **Faxinas previstas e faxineira por faxina** (29/12/2026, pedido do Daniel: "traz a frequência e as datas que normalmente
+  seriam feitas pra dentro do app, e a gente vai designando as faxineiras"; "deixar a frequência e uma data qualquer, com a
+  gente podendo ajustar por apto"). Ninguém digita data: o banco calcula quando cada faxina sem dia cairia, pelo ritmo do
+  contrato e pelo dia da semana dele (`apartment_rentals.cleaning_day`, escolhido pela equipe; senão o dia das últimas
+  faxinas; senão o automático, dividido de segunda a sexta e guardado em `app_cleaning_default_days` por um gatilho).
+  Feriado passa para o dia útil seguinte. `app_cleaning_days` e `app_cleaning_plan` são internas; o painel lê
+  `app_team_cleaning_plan()` (só admin e equipe); a `app_home_for` manda `rental.cleaning_weekday` e, em cada faxina,
+  `planned` e `cleaner`. A faxineira é da faxina (`cleaning_records.cleaner_id`), não mais do apto: o `cleaner` da
+  `app_home_for` é quem vai na próxima faxina marcada, e `app_apartment_info.cleaner_id` ficou sem uso. App: Ménage
+  ("Dates prévues", em cinza; dia que passou sem marcar vira "Prochaine date à confirmer"), Maison ("Vers le…") e Agenda;
+  o Accueil e os lembretes só com as faxinas marcadas. 034 no dev. **Na produção desde 29/12/2026, com o ok
+  do Daniel:** `supabase/producao/010_faxinas_previstas.sql` (pelo CLI; nenhuma linha de faxina ou contrato mudou, conferido
+  por impressão digital) e a `app-assistant` (também no dev). **Falta:** o site (branch `faxinas/previstas`: dia por
+  contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina da ficha só puxa do contrato), que o Daniel publica, e
+  a atualização do app (EAS Update, a combinar por causa da revisão da Apple). Conta em 29/12 na produção: 39 contratos com
+  ritmo, 246 faxinas sem dia, 233 com data prevista (as outras cairiam depois do fim do contrato).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado

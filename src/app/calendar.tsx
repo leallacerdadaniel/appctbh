@@ -12,6 +12,7 @@ import { AppText, Card, PressableScale } from '@/components/ui';
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n, type Lang } from '@/i18n';
+import { plannedCleanings } from '@/lib/cleaning';
 import { tripDates, useCommunity, type ChezEvent, type Trip } from '@/lib/community';
 import {
   bhToday,
@@ -32,7 +33,7 @@ const UPCOMING_COUNT = 8;
 export default function CalendarScreen() {
   const theme = useTheme();
   const { t, lang } = useI18n();
-  const { cleanings, contract } = useHome();
+  const { cleanings, contract, plannedCleanings: plannedDates } = useHome();
 
   // The calendar's days are Belo Horizonte days, whatever the phone's time zone.
   const todayIso = bhToday();
@@ -61,8 +62,16 @@ export default function CalendarScreen() {
   // Current year and the next one cover any running semester.
   const year = Number(todayIso.slice(0, 4));
   const allEvents = useMemo(
-    () => [...buildEvents([year, year + 1], { cleanings, ...contract }), ...community].sort(byDateTime),
-    [year, cleanings, contract, community],
+    () =>
+      [
+        ...buildEvents([year, year + 1], {
+          cleanings,
+          plannedCleanings: plannedCleanings(plannedDates).dates,
+          ...contract,
+        }),
+        ...community,
+      ].sort(byDateTime),
+    [year, cleanings, plannedDates, contract, community],
   );
   const events = useMemo(() => allEvents.filter((e) => !hidden.has(e.kind)), [allEvents, hidden]);
 

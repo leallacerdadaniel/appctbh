@@ -534,7 +534,7 @@ const fr = {
     replayHint: 'Une règle par écran, comme à l’arrivée',
   },
   cleaner: {
-    title: 'Votre professionnelle du ménage',
+    title: 'Pour votre prochain ménage',
     with: (name: string) => `avec ${name}`,
     whatsapp: 'WhatsApp',
     call: 'Appeler',
@@ -951,6 +951,14 @@ const fr = {
       moreToSchedule: (n: number) =>
         n === 1 ? 'Et 1 autre, dont la date n’est pas encore fixée.' : `Et ${n} autres, dont la date n’est pas encore fixée.`,
       dateSoon: 'date à venir',
+      /** The usual day and dates, from the contract's rhythm (2026-12-29); the team confirms each date. */
+      usualDay: (day: string) => `en général le ${day}`,
+      plannedTitle: 'Dates prévues',
+      plannedHint: 'Selon le rythme de votre contrat. L’équipe confirme chaque date, et le jour peut changer.',
+      around: (date: string) => `Vers le ${date}`,
+      toConfirm: 'Prochaine date à confirmer',
+      toConfirmHint: 'L’équipe fixe le jour et l’heure.',
+      morePlanned: (n: number) => (n === 1 ? 'Voir 1 autre date' : `Voir les ${n} autres dates`),
       // How the cleaning works in this apartment, from the panel (2026-12-17).
       howTitle: 'Comment ça se passe',
       entry: {
@@ -2987,7 +2995,7 @@ const en: Strings = {
     replayHint: 'One rule per screen, like on arrival',
   },
   cleaner: {
-    title: 'Your cleaning professional',
+    title: 'For your next cleaning',
     with: (name: string) => `with ${name}`,
     whatsapp: 'WhatsApp',
     call: 'Call',
@@ -3395,6 +3403,13 @@ const en: Strings = {
           : `${n} cleanings planned in your contract. The dates show here as soon as the team sets them.`,
       moreToSchedule: (n: number) => (n === 1 ? 'And 1 more, not dated yet.' : `And ${n} more, not dated yet.`),
       dateSoon: 'date coming soon',
+      usualDay: (day: string) => `usually on ${day}s`,
+      plannedTitle: 'Planned dates',
+      plannedHint: 'Based on the rhythm in your contract. The team confirms each date, and the day can change.',
+      around: (date: string) => `Around ${date}`,
+      toConfirm: 'Next date to be confirmed',
+      toConfirmHint: 'The team sets the day and time.',
+      morePlanned: (n: number) => (n === 1 ? 'See 1 more date' : `See ${n} more dates`),
       howTitle: 'How it works',
       entry: {
         key: 'The cleaner has a key: no need to be home',

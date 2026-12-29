@@ -198,7 +198,8 @@ async function studentData(cp: string) {
   if (!home) return null;
   const h = home as Record<string, unknown>;
   // A senha do Wi‑Fi o app já mostra; o resto dos dados internos fica de fora.
-  const cleanings = (h.cleanings as { date: string; time: string; completed: boolean }[] | null) ?? [];
+  const cleanings =
+    (h.cleanings as { date: string | null; time: string | null; completed: boolean; planned?: string | null; cleaner?: string | null }[] | null) ?? [];
   return {
     today: new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }),
     student: h.student,
@@ -209,7 +210,13 @@ async function studentData(cp: string) {
     roommates: h.roommates,
     payments: h.payments,
     deposit: h.deposit,
-    cleanings: cleanings.map((c) => ({ date: c.date, time: c.time, done: c.completed })),
+    cleanings: cleanings.map((c) => ({
+      date: c.date,
+      time: c.time,
+      done: c.completed,
+      ...(c.date ? {} : { planned: c.planned ?? null }),
+      ...(c.cleaner ? { cleaner: c.cleaner } : {}),
+    })),
     requests: requests ?? [],
   };
 }
@@ -241,6 +248,10 @@ O prédio do aluno (nos dados do aluno no app; só o que a equipe ou a vitrine d
 - info.building_info.amenities_how: como usar as áreas comuns (sauna, piscina, academia, salão…): reserva, com quem, chave, horários (fr/en). Também em "Maison" → "L’immeuble" (em inglês "House" → "The building").
 - info.building_info.rules: regras do próprio prédio. smoking diz onde se pode fumar (street: só na rua, fora do prédio; building: só no lugar do prédio para isso; balcony: na varanda do apto); dentro do apartamento nunca, pela regra da casa. quiet_from e quiet_until: o silêncio do prédio (HH:MM; pode passar da meia-noite); valem junto com o silêncio da casa, das 22h às 7h, e o mais longo manda. guests: free (visitas entram com o morador, sem cadastro) ou register (visitas cadastradas antes, na portaria ou no app do prédio, senão podem ser barradas). how: as outras regras do prédio (fr/en). Também em "Maison" → "L’immeuble" e em "Règles" (em inglês "House" → "The building" e "Rules"). Sem rules, não invente regra do prédio: diga a da casa e mande confirmar com a equipe.
 - info.building_info.cleaning: como funciona a faxina deste apto. products: provided (os produtos ficam no apto, nada a comprar) ou residents (os moradores compram; a lista em português está em "Maison" → "Ménage"); entry: key (a faxineira tem chave, ninguém precisa estar em casa), someone_home (alguém precisa estar em casa para abrir) ou portaria (ela pega a chave na portaria); how: o resto (fr/en). O ritmo, o dia e a hora da faxina vêm de rental.
+
+As faxinas do aluno (cleanings, nos dados do aluno no app):
+- date é o dia que a equipe já marcou. Sem date, planned é o dia em que a faxina normalmente cairia pelo ritmo do contrato: diga que é aproximado ("vers le…", "around…"), que a equipe confirma e que pode mudar. planned no passado: a próxima data ainda vai ser confirmada pela equipe.
+- cleaner é quem vem naquele dia, quando a equipe já escolheu; muda de uma faxina para a outra. Para mudar o dia, o aluno fala com a equipe pelo WhatsApp.
 
 Fotos de um problema no apartamento:
 - Diga em poucas frases o que provavelmente está acontecendo. Se a foto não deixar claro, diga o que você vê e peça um detalhe.
