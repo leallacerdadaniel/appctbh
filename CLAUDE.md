@@ -340,7 +340,8 @@ próprio artefato).
   ("Dates prévues", em cinza; dia que passou sem marcar vira "Prochaine date à confirmer"), Maison ("Vers le…") e Agenda;
   o Accueil e os lembretes só com as faxinas marcadas. 034 no dev. **Na produção desde 29/12/2026, com o ok
   do Daniel:** `supabase/producao/010_faxinas_previstas.sql` (pelo CLI; nenhuma linha de faxina ou contrato mudou, conferido
-  por impressão digital) e a `app-assistant` (também no dev). **Falta:** o site (branch `faxinas/previstas`: dia por
+  por impressão digital) e a `app-assistant` (também no dev; testada lá com perguntas em FR e EN: diz o que está marcado e
+  o que é aproximado). **Falta:** o site (branch `faxinas/previstas`: dia por
   contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina da ficha só puxa do contrato), que o Daniel publica, e
   a atualização do app (EAS Update, a combinar por causa da revisão da Apple). Conta em 29/12 na produção: 39 contratos com
   ritmo, 246 faxinas sem dia, 233 com data prevista (as outras cairiam depois do fim do contrato).
