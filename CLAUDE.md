@@ -261,7 +261,9 @@ próprio artefato).
   do site diz "no tracking") e **rede local** (o aviso que aparece no desenvolvimento é do Expo Go; o app não usa a rede
   local). No Expo Go e no simulador as notificações aparecem como "só no app instalado".
   **Primeira abertura, na ordem** (27/11/2026): língua (`src/app/language-intro.tsx`, uma vez por celular, a pergunta
-  nas duas línguas) → regras → permissões → tour da Charlotte. **Maison:** Au quotidien (apto, endereço, Wi-Fi,
+  nas duas línguas) → regras → permissões → tour da Charlotte. Uma tela por vez, só com as abas
+  na frente (`src/lib/first-run.ts`, 29/12/2026): as respostas chegam uma a uma, e abrir a cada resposta empilhava a
+  folha da língua. **Maison:** Au quotidien (apto, endereço, Wi-Fi,
   Poubelles, Règles) → Ménage → Colis → Colocs → Résidents. "Poubelles" mostra onde ficam as lixeiras
   (`app_apartment_info.trash_info.where` {fr,en}, campo "Onde fica" na tela Informações dos aptos do painel); sem nada
   preenchido, a linha pede à equipe pelo WhatsApp.
@@ -345,6 +347,9 @@ próprio artefato).
   29/12/2026, 19h08** (EAS Update, canal `production`, grupo `9a1fce9d-de50-4560-ab7e-9466fda15e5b`, commit `f69453d`, igual à
   `main` do PR #13; o Daniel escolheu enviar antes da aprovação da Apple), com as regras do prédio de 17/12 junto; para
   voltar ao que veio no build, `npx eas-cli@latest update:roll-back-to-embedded --channel production --runtime-version 1.0.0`.
+  **Segunda atualização, 29/12/2026, 19h33** (grupo `e88e26ca-e8d5-4564-b3d8-03858ca8955a`, commit `8b5bc95` da branch
+  `app/pergunta-da-lingua`, enviada antes do merge; próxima atualização só depois que ela estiver na `main`): a pergunta da
+  língua aparecia duas vezes na primeira abertura.
   **Falta:** o site (branch `faxinas/previstas`: dia por contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina
   da ficha só puxa do contrato), que o Daniel publica. Conta em 29/12 na produção: 39 contratos com
   ritmo, 246 faxinas sem dia, 233 com data prevista (as outras cairiam depois do fim do contrato).
