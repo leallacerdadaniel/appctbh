@@ -1,6 +1,7 @@
 import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { BuildingRules } from '@/components/building-ui';
 import { TintCard, TintRow } from '@/components/home-v3';
 import { Icon } from '@/components/icon';
 import { ListRow } from '@/components/list';
@@ -9,16 +10,20 @@ import { AppText, Card } from '@/components/ui';
 import { Fonts, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
+import { useHome } from '@/lib/home';
 
 /**
  * House rules from the Cartilha, not all red (owner, 2026-11-27: "pra não ficar tudo muito vermelho"): amber for the
  * toilet warning, gray for what is not allowed, blue for the reminders. The green "Ce qui rend la vie facile ici"
  * came out the same day (owner). A question left? The assistant knows the rules (row at the end).
+ * The building's own rules (smoking place, its quiet hours, guests), when the team wrote them, come right after the
+ * house quiet hours (2026-12-17).
  */
 export default function RulesScreen() {
   const theme = useTheme();
   const { t } = useI18n();
   const r = t.apartment.rules;
+  const buildingRules = useHome().apartment.building.rules;
 
   return (
     <Screen back title={r.screenTitle}>
@@ -40,6 +45,12 @@ export default function RulesScreen() {
           </AppText>
         </Card>
       </Section>
+
+      {buildingRules && (
+        <Section title={t.apartment.building.rulesHere}>
+          <BuildingRules rules={buildingRules} />
+        </Section>
+      )}
 
       {/* The one rule foreigners don't expect, and it can cost them money: before the list. */}
       <Card style={[styles.warning, { backgroundColor: theme.warningSoft }]}>

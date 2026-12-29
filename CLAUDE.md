@@ -310,13 +310,41 @@ próprio artefato).
   que o app mostra o ano todo). Função publicada na produção em 17/12, com o ok do Daniel; a tela entrou na `main` do
   site pelo PR #40 (merge `ec6d69fb`) e está no ar desde 17/12/2026 (publicada no Lovable, conferida no JavaScript do site). No primeiro uso a API recusou o
   formato (limite de 16 campos com `null`/`anyOf` na saída estruturada; eram 25): a função v2 não tem `null` (texto vazio,
-  `"unknown"`, `"yes"`/`"no"`), publicada no mesmo dia; branch `app/ficha-mensagem-formato` do site (commit `8d966764`,
-  sem push) com a correção e o rótulo "português, inglês ou francês". **Como usar as áreas comuns** (17/12/2026, "Pode
+  `"unknown"`, `"yes"`/`"no"`), publicada no mesmo dia; a correção e o rótulo "português, inglês ou francês" entraram na `main` do site
+  pelos PRs #41 e #42 (merge `a4e318f9`). **Como usar as áreas comuns** (17/12/2026, "Pode
   criar" do Daniel, depois que o uso da sauna virou nota sem lugar): `building_info.amenities_how {fr, en}` (reserva,
   chave, horários). A regra `app_building_info_ok` não recusa chave nova, então não houve SQL. Preenchido no bloco Áreas
   comuns do painel e pela IA da mensagem; o app mostra em L'immeuble › Équipements; a Charlotte e a IA do WhatsApp leem.
-  Site: commit `7a86d985` na mesma branch, sem push. Publicadas na produção em 17/12, com o ok do Daniel:
+  Site no ar pelos PRs #41 e #42 (publicado no Lovable em 17/12, conferido no JavaScript do site). Publicadas na produção em 17/12, com o ok do Daniel:
   `read-apartment-message` v3, `whatsapp-ia` v14 e `app-assistant` v19 (também no dev).
+  **Regras do prédio e faxina na ficha** (17/12/2026, do jeito de atender: fumar, silêncio, visitas e a faxina mudam de
+  apto para apto): `building_info.rules {smoking street|building|balcony, quiet_from, quiet_until, guests free|register,
+  how {fr,en}}` e `building_info.cleaning {products provided|residents, entry key|someone_home|portaria, how {fr,en}}`;
+  ritmo, dia e hora da faxina continuam no contrato (`apartment_rentals`). Sem SQL (a regra não recusa chave nova; quem lê
+  confere os valores). Painel: blocos Regras do prédio e Faxina em Informações dos aptos, também preenchidos pela IA da
+  mensagem; a Base do WhatsApp conta "Regras do prédio" como vindo do app. App: L'immeuble e Règles mostram as regras
+  (`BuildingRules` em `src/components/building-ui.tsx`); Ménage mostra "Comment ça se passe" e esconde a lista de produtos
+  quando eles ficam no apto. A Charlotte e a IA do WhatsApp (trechos `[predio]` e `[faxina]`) leem. Apto de teste do dev
+  com dados. Na produção em 19/12/2026, com o ok do Daniel: `whatsapp-ia` v16, `read-apartment-message` v4 e
+  `app-assistant` v20 (também no dev). Site: na `main` pelo PR #44 (merge `fede2beb`), publicado no Lovable em 19/12/2026
+  (conferido no JavaScript do site).
+- **Faxinas previstas e faxineira por faxina** (29/12/2026, pedido do Daniel: "traz a frequência e as datas que normalmente
+  seriam feitas pra dentro do app, e a gente vai designando as faxineiras"; "deixar a frequência e uma data qualquer, com a
+  gente podendo ajustar por apto"). Ninguém digita data: o banco calcula quando cada faxina sem dia cairia, pelo ritmo do
+  contrato e pelo dia da semana dele (`apartment_rentals.cleaning_day`, escolhido pela equipe; senão o dia das últimas
+  faxinas; senão o automático, dividido de segunda a sexta e guardado em `app_cleaning_default_days` por um gatilho).
+  Feriado passa para o dia útil seguinte. `app_cleaning_days` e `app_cleaning_plan` são internas; o painel lê
+  `app_team_cleaning_plan()` (só admin e equipe); a `app_home_for` manda `rental.cleaning_weekday` e, em cada faxina,
+  `planned` e `cleaner`. A faxineira é da faxina (`cleaning_records.cleaner_id`), não mais do apto: o `cleaner` da
+  `app_home_for` é quem vai na próxima faxina marcada, e `app_apartment_info.cleaner_id` ficou sem uso. App: Ménage
+  ("Dates prévues", em cinza; dia que passou sem marcar vira "Prochaine date à confirmer"), Maison ("Vers le…") e Agenda;
+  o Accueil e os lembretes só com as faxinas marcadas. 034 no dev. **Na produção desde 29/12/2026, com o ok
+  do Daniel:** `supabase/producao/010_faxinas_previstas.sql` (pelo CLI; nenhuma linha de faxina ou contrato mudou, conferido
+  por impressão digital) e a `app-assistant` (também no dev; testada lá com perguntas em FR e EN: diz o que está marcado e
+  o que é aproximado). **Falta:** o site (branch `faxinas/previstas`: dia por
+  contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina da ficha só puxa do contrato), que o Daniel publica, e
+  a atualização do app (EAS Update, a combinar por causa da revisão da Apple). Conta em 29/12 na produção: 39 contratos com
+  ritmo, 246 faxinas sem dia, 233 com data prevista (as outras cairiam depois do fim do contrato).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
   aplicadas também às telas antigas por `body.av-theme`). Telas novas: Visão geral (`/admin`, mesmo cálculo do Resultado
@@ -367,8 +395,11 @@ próprio artefato).
   `apartment_arrivals.responsible` e aniversário apagado junto com o cliente (`student_birthdays` ON DELETE CASCADE), e as
   funções `student-panel-auth` e `sync-arrival-calendar` publicadas pelo CLI a partir da `main` do site
   (`npx supabase@latest functions deploy <nomes> --project-ref miucfiiporxhvvbefonh --use-api --no-verify-jwt --yes`, da
-  raiz do repositório do site). **O Lovable publica o site mas não as funções nem as migrações que chegam por PR do
-  GitHub:** depois de cada merge com `supabase/functions` ou `supabase/migrations`, conferir a produção e publicar à parte.
+  raiz do repositório do site). **Desde 19/12/2026 o Lovable publica as funções que chegam pela `main`:** às 16:57 UTC, um
+  minuto depois de receber os PRs #45 e #46, ele publicou de novo as 40 funções do site de uma vez (as `app-*` do app
+  ficam de fora). Então merge na `main` = funções na produção: só vai para a `main` o que pode ir para a produção, e uma
+  função publicada pelo CLI a partir de outra branch volta para a versão da `main` no próximo sync. Migrações: não visto;
+  conferir a produção depois de merge com `supabase/migrations`.
 - **Assinatura pelo D4Sign no site** (11/12/2026, pedido do Daniel; guia em `docs/d4sign.md` do site): branch
   `contratos/d4sign` (worktree `../chez-toi-bh-d4sign`, sem upstream). Contrato com a conferência "pronto" vai para o D4Sign
   pelo botão "Assinar" da lista de arquivos gerados (estudantes ou proprietário + o grupo da equipe no D4Sign); o webhook
@@ -399,6 +430,17 @@ próprio artefato).
   fixa (4 pessoas); a tela também (o Daniel publicou a branch e o Lovable em 11/12, conferido no JavaScript do site).
   Falta testar com um estudante se `docauth` e `foreign` funcionam juntos. Logo e remetente dos
   e-mails: no D4Sign, por cofre (Opções do cofre › Editar logomarca ou remetente); não há campo na API.
+  **Todos os documentos da conta** (19/12/2026, pedido do Daniel: "não só os que enviamos, mas todos"): aba "Todos no
+  D4Sign" em Assinaturas. A função lê a lista (`GET /documents`, 500 por chamada) uma vez por dia e guarda em
+  `d4sign_documents` (nome, cofre, fase; sem datas nem quem assinou); "Ver quem falta" usa 1 chamada por documento; o
+  aviso do cofre (Webhook 2.0, um endereço só por cofre, sem como apagar) traz as assinaturas dos documentos criados
+  direto no D4Sign. **Pede o Webhook 2.0 ligado na conta** (Opções da conta › Dev (API) › Webhook): os avisos de 11 a
+  17/12 chegaram no formato 1.0. Branch `contratos/d4sign-todos` do site (worktree `../chez-toi-bh-d4sign-todos`,
+  commits `9cd77938` e `e7a2da41`, sem push). **Na produção desde 19/12/2026, com o ok do Daniel:** o SQL
+  `supabase/aplicadas/2026-12-19_d4sign_todos_os_documentos.sql` (versão 20261219162619) e as funções `d4sign` e
+  `d4sign-webhook`; a primeira leitura (pg_cron, 13h30) usou 1 chamada e trouxe 257 documentos (6 aguardando
+  assinatura, 5 deles criados direto no D4Sign; a conta tem também o cofre "CLRD", com 1). A tela entrou na `main` pelo PR #45 e foi publicada no
+  Lovable em 19/12/2026 (conferida no JavaScript do site).
 - **WhatsApp com IA no admin do site** (09–11/12/2026; plano em OneDrive › CHEZ TOI › APP - MAISON CAPITAL › APP ›
   "Chez Toi BH plano da IA no WhatsApp.md"; desenho aprovado pelo Daniel em
   `docs/superpowers/specs/2026-12-09-whatsapp-ia-primeira-fase-design.md` do site). Piloto só com os estudantes (a CMOC
@@ -440,6 +482,32 @@ próprio artefato).
   Business Suite, sem a IA da Meta e sem marketing → Hub (Add channel › "Yes, Business App" › portfólio Chez Toi BH ›
   QR code, permitir histórico e contatos) → webhook no Hub em até 24 h (salvar começa o histórico) → conferir
   `wa_webhook_events`.
+  **Ligado em 17/12/2026** (fim da tarde): +55 31 9798-8385 no Hub da 360dialog, plano Regular (cobrança em reais não
+  existe lá), WABA `2066156010844366`, `phone_number_id` `1022997597558587`. O histórico de 6 meses chegou enquanto a
+  função recusava (401) e se perdeu: o Hub não deixa pedir de novo, e o Daniel decidiu não reconectar. A função responde
+  200 na hora e processa depois (`EdgeRuntime.waitUntil`; o que falhou ou travou ganha uma nova tentativa), só aceita o
+  número da Chez Toi (`WA_PHONE_NUMBER_IDS`) e não toma o código da Meta de quem usa nome de usuário por telefone
+  (`phoneOf`). **Grupos não chegam na coexistência** (a API de grupos da Meta não vale para número do app Business):
+  os grupos por apartamento ficam com a equipe; a IA só vê conversa individual.
+  **Jeito de atender** (17/12/2026): guia em `docs/whatsapp/jeito-de-atender.md` do site, tirado de 11 conversas
+  exportadas pelo Daniel (as exportações são dados pessoais e nunca entram no Git), com as decisões dele (sempre
+  "vous", aluguel sempre no dia 1, taxa de adesão de R$ 800, desconto só caso a caso, aviso prévio só no contrato,
+  roupa de cama e toalhas lavadas na saída). Na produção em 17/12, com o ok do Daniel: as instruções da `whatsapp-ia`
+  com o tom da equipe e 12 respostas da casa (`wa_kb_items.source = 'conversas'`, "das conversas, revisar" na tela;
+  `supabase/aplicadas/2026-12-17_whatsapp_respostas_das_conversas.sql` do site). **Modo proprietário** (a IA escreve o
+  rascunho e a equipe manda; desenho em `docs/superpowers/specs/2026-12-17-whatsapp-proprietarios-design.md` do site):
+  por enquanto só no "Testar a IA" (estudante ou proprietário inventado, com o cenário do pagamento do mês); a
+  `whatsapp-ia` recebe `mode: "owner"` e desvia para `whatsapp-ia/owner.ts`; reconhecer o proprietário pelo telefone
+  (`apartment_owner_info`) está pronto e testado, mas o webhook ainda não usa. Na produção em 19/12/2026, com o ok do
+  Daniel: `supabase/aplicadas/2026-12-17_whatsapp_proprietarios.sql` (`wa_ai_runs.audience` e `can_send_alone`, motivos
+  `contract`, `legal`, `upset`, `students`) e a `whatsapp-ia` v16; a tela entrou na `main` do site pelo PR #43 e foi
+  publicada no Lovable em 19/12. Respostas do Daniel (19/12/2026): a data do pagamento e o "já saiu" podem ir sozinhos
+  (quando o site enviar); primeiro pagamento na véspera da entrada (costuma bater com o contrato); a equipe sempre clica em
+  "Confirmar repasses"; **nenhum valor no rascunho** (nem o lançado, nem descontos: o contexto não leva valor à IA); cada
+  apto tem o telefone do proprietário; o pedido dos dados do proprietário para o contrato é sempre rascunho (21/12; o
+  código já fazia assim, o guia e o desenho mudaram na branch `whatsapp/dados-do-contrato` do site, commit `f4a9c837`,
+  sem push). O ajuste do valor entrou na `main` do site pelo PR #46 e na produção
+  com a `whatsapp-ia` v18 (publicada pelo Lovable, igual ao commit `b7e7731e`).
 - Caminho para a produção (09/11/2026; passos 1 a 4 feitos em 12/11/2026, ver o topo do arquivo): `docs/caminho-producao.md`. Resumo: o código junta na `main` sem conflito; o
   banco é aditivo (9 de 11 tabelas `app_*` iguais, 2 com colunas novas, 43 novas), mas sem 001, dados de teste, a
   `user_roles` da 006 e o fim da 020; a produção não tem `pg_net`; a `bright-service` mudou em 08/11 22h32 fora do repo.

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName } from '@/components/icon';
-import { ListRow } from '@/components/list';
-import { PressableScale } from '@/components/ui';
+import { ListGroup, ListRow } from '@/components/list';
+import { AppText, Card, PressableScale } from '@/components/ui';
 import { TapTarget } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
@@ -32,6 +32,37 @@ export function usePortariaLabel(portaria: Building['portaria']) {
     return b.portariaHours(formatTime(portaria.from, lang), formatTime(portaria.until, lang));
   }
   return b.portariaType[portaria.type];
+}
+
+/**
+ * The building's own rules (2026-12-17): where smoking is allowed, its quiet hours, guests and the rest the team wrote.
+ * Shown in L'immeuble and on the house rules screen; nothing when the team wrote none.
+ */
+export function BuildingRules({ rules }: { rules: Building['rules'] }) {
+  const { t, lang } = useI18n();
+  if (!rules) return null;
+  const b = t.apartment.building;
+  const hasRows = rules.smoking || rules.quietFrom || rules.guests;
+  return (
+    <>
+      {hasRows && (
+        <Card style={styles.listCard}>
+          <ListGroup inset>
+            {rules.smoking && <ListRow icon="noSmoking" title={b.smoking[rules.smoking]} />}
+            {rules.quietFrom && rules.quietUntil && (
+              <ListRow icon="moon" title={b.quiet(formatTime(rules.quietFrom, lang), formatTime(rules.quietUntil, lang))} />
+            )}
+            {rules.guests && <ListRow icon="people" title={b.guests[rules.guests]} />}
+          </ListGroup>
+        </Card>
+      )}
+      {rules.how && (
+        <Card>
+          <AppText>{rules.how[lang]}</AppText>
+        </Card>
+      )}
+    </>
+  );
 }
 
 /** A door or gate code hidden behind dots, with show and copy (like the Wi‑Fi password). */
@@ -67,6 +98,7 @@ export function CodeRow({ title, code, onCopy }: { title: string; code: string; 
 }
 
 const styles = StyleSheet.create({
+  listCard: { paddingVertical: 0 },
   inline: { flexDirection: 'row' },
   iconButton: {
     width: TapTarget,

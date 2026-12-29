@@ -14,6 +14,8 @@ export type CleaningVisit = {
   date: string;
   time: string;
   status: 'done' | 'scheduled';
+  /** Who comes (or came), once the team chose; it changes from one visit to the next. */
+  cleaner?: string | null;
   /** Last day the student can rate this visit (done visits only). */
   feedbackUntil?: string;
   /** The signed-in student's own rating (roommates' ratings are never sent). */
@@ -43,17 +45,36 @@ export const cleaningSupplies: CleaningSupply[] = [
 export const upcomingCleanings = (visits: CleaningVisit[]) =>
   visits.filter((v) => v.status === 'scheduled' && daysUntil(v.date) >= 0);
 
+/**
+ * The dates the cleanings would normally have (2026-12-29), for the ones the team hasn't confirmed yet. `late`: the usual
+ * day went by without a date, so the next one is "to confirm" instead of a day in the past.
+ */
+export function plannedCleanings(planned: string[] | undefined) {
+  const all = planned ?? [];
+  const dates = all.filter((d) => daysUntil(d) >= 0);
+  return { dates, late: dates.length < all.length };
+}
+
+/** 1 (Monday) to 6 (Saturday) → "mardi" / "Tuesday"; null for anything else. */
+export function weekdayName(weekday: number | null | undefined, lang: Lang) {
+  if (!weekday || weekday < 1 || weekday > 7) return null;
+  // January 1, 2024 was a Monday.
+  return new Date(2024, 0, weekday).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'long' });
+}
+
 /** Done visits, most recent first. */
 export const pastCleanings = (visits: CleaningVisit[]) => visits.filter((v) => v.status === 'done').reverse();
 
 /** 2026-10-21 → "mercredi 21 octobre" (fr) · "Wednesday, October 21" (en) */
 export function formatLongDate(isoDate: string, lang: Lang) {
   const [y, m, d] = isoDate.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+  const text = new Date(y, m - 1, d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   });
+  // French says "1er février"; the formatter gives "1 février".
+  return lang === 'fr' && d === 1 ? text.replace(' 1 ', ' 1er ') : text;
 }
 
 /** Today in Belo Horizonte as a local date at midnight (what `daysUntil` counts from by default). */

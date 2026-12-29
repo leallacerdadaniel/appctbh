@@ -17,11 +17,16 @@ import {
   daysUntil,
   formatLongDate,
   pastCleanings,
+  plannedCleanings,
   upcomingCleanings,
+  weekdayName,
   type CleaningVisit,
 } from '@/lib/cleaning';
 import { formatTime } from '@/lib/format';
 import { useHome } from '@/lib/home';
+
+/** Planned dates shown before "Voir les autres dates". */
+const PLANNED_SHOWN = 4;
 
 /** Upcoming / done visits in date order, with the next visit marked first. */
 export function CleaningVisits() {
@@ -29,14 +34,23 @@ export function CleaningVisits() {
   const { t, lang } = useI18n();
   const c = t.apartment.cleaning;
   const [tab, setTab] = useState<'upcoming' | 'done'>('upcoming');
-  const { cleanings, cleaningsToSchedule, contract } = useHome();
+  const [allPlanned, setAllPlanned] = useState(false);
+  const { cleanings, cleaningsToSchedule, contract, plannedCleanings: plannedDates } = useHome();
   // Older offline copies (before 2026-11-27) don't carry the count.
   const toSchedule = cleaningsToSchedule ?? 0;
-  const rhythm = contract.cleaningFrequency ? c.frequency[contract.cleaningFrequency] : null;
+  const day = weekdayName(contract.cleaningWeekday, lang);
+  const rhythm = contract.cleaningFrequency
+    ? [c.frequency[contract.cleaningFrequency], day && c.usualDay(day)].filter(Boolean).join(', ')
+    : null;
 
   const upcoming = upcomingCleanings(cleanings);
   const past = pastCleanings(cleanings);
   const visits = tab === 'upcoming' ? upcoming : past;
+  const planned = plannedCleanings(plannedDates);
+  const shown = allPlanned ? planned.dates : planned.dates.slice(0, PLANNED_SHOWN);
+  const hasPlanned = tab === 'upcoming' && (planned.late || planned.dates.length > 0);
+  // Cleanings past the last planned date: only a count.
+  const uncounted = toSchedule - planned.dates.length - (planned.late ? 1 : 0);
 
   function when(v: CleaningVisit) {
     const n = daysUntil(v.date);
@@ -76,7 +90,11 @@ export function CleaningVisits() {
                 key={v.date}
                 icon={v.status === 'done' ? 'checkCircle' : 'clock'}
                 title={capitalize(formatLongDate(v.date, lang))}
-                subtitle={isNext ? `${c.next} · ${when(v)}` : undefined}
+                subtitle={
+                  [isNext && `${c.next} · ${when(v)}`, v.cleaner && t.cleaner.with(v.cleaner.split(' ')[0])]
+                    .filter(Boolean)
+                    .join(' · ') || undefined
+                }
                 subtitleColor={isNext ? theme.brand : undefined}
                 value={v.time ? formatTime(v.time, lang) : undefined}
                 onPress={open ? () => router.push({ pathname: '/apartment/feedback', params: { id: v.id } }) : undefined}
@@ -105,33 +123,87 @@ export function CleaningVisits() {
             );
           })}
         </ListGroup>
-      ) : (
+      ) : hasPlanned ? null : (
         <AppText variant="callout" color={theme.textSecondary}>
           {tab === 'upcoming' && toSchedule > 0 ? c.toSchedule(toSchedule) : c.empty}
         </AppText>
       )}
-      {/* Dated visits listed above; the rest of the contract waits for the team to set a date on the site. */}
-      {tab === 'upcoming' && visits.length > 0 && toSchedule > 0 && (
+      {/* The usual dates of the contract (2026-12-29): the team confirms each one, and it moves to the list above. */}
+      {hasPlanned && (
+        <View style={{ gap: Spacing.sm }}>
+          <View style={{ gap: 2 }}>
+            <AppText style={{ fontFamily: Fonts.bodySemi }}>{c.plannedTitle}</AppText>
+            <AppText variant="caption" color={theme.textSecondary}>
+              {c.plannedHint}
+            </AppText>
+          </View>
+          <ListGroup inset>
+            {planned.late && <ListRow icon="clock" title={c.toConfirm} subtitle={c.toConfirmHint} />}
+            {shown.map((date) => (
+              <ListRow key={date} icon="calendar" muted title={c.around(formatLongDate(date, lang))} />
+            ))}
+          </ListGroup>
+          {planned.dates.length > shown.length && (
+            <Button
+              variant="plain"
+              label={c.morePlanned(planned.dates.length - shown.length)}
+              onPress={() => setAllPlanned(true)}
+            />
+          )}
+        </View>
+      )}
+      {/* The rest of the contract waits for the team to set a date on the site. */}
+      {tab === 'upcoming' && (visits.length > 0 || hasPlanned) && uncounted > 0 && (
         <AppText variant="caption" color={theme.textSecondary}>
-          {c.moreToSchedule(toSchedule)}
+          {c.moreToSchedule(uncounted)}
         </AppText>
       )}
     </Card>
   );
 }
 
-/** Supplies the student must keep at home, with the Portuguese names to buy them. */
+/**
+ * How the cleaning works in this apartment (2026-12-17, panel › Informações dos aptos › Faxina): how the cleaner gets
+ * in, who buys the supplies and what else the team wrote. Nothing when the team wrote nothing.
+ */
+export function CleaningHow() {
+  const { t, lang } = useI18n();
+  const c = t.apartment.cleaning;
+  const cleaning = useHome().apartment.building.cleaning;
+  if (!cleaning) return null;
+  return (
+    <Section title={c.howTitle}>
+      {(cleaning.entry || cleaning.products) && (
+        <Card style={styles.listCard}>
+          <ListGroup inset>
+            {cleaning.entry && <ListRow icon={cleaning.entry === 'someone_home' ? 'door' : 'key'} title={c.entry[cleaning.entry]} />}
+            {cleaning.products && <ListRow icon="cleaning" title={c.products[cleaning.products]} />}
+          </ListGroup>
+        </Card>
+      )}
+      {cleaning.how && (
+        <Card>
+          <AppText>{cleaning.how[lang]}</AppText>
+        </Card>
+      )}
+    </Section>
+  );
+}
+
+/** Supplies the student must keep at home, with the Portuguese names to buy them (none when the apartment has them). */
 export function CleaningSupplies() {
   const theme = useTheme();
   const toast = useToast();
   const { t, lang } = useI18n();
   const c = t.apartment.cleaning;
+  const provided = useHome().apartment.building.cleaning?.products === 'provided';
 
   async function copyList() {
     await Clipboard.setStringAsync(cleaningSupplies.map((s) => `• ${s.pt}`).join('\n'));
     toast(c.listCopied);
   }
 
+  if (provided) return null;
   return (
     <Section title={c.suppliesTitle} subtitle={c.suppliesIntro}>
       <Card style={{ gap: Spacing.sm }}>
@@ -171,6 +243,7 @@ export function CleaningSupplies() {
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const styles = StyleSheet.create({
+  listCard: { paddingVertical: 0 },
   rhythm: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   tabs: { flexDirection: 'row', gap: Spacing.sm },
   tableHead: { flexDirection: 'row', paddingTop: 4 },

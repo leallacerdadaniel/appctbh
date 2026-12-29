@@ -16,7 +16,7 @@ import { useI18n } from '@/i18n';
 import { bhToday } from '@/lib/bh-time';
 import { hasBuilding } from '@/lib/building';
 import { useChores, useChoreStatus } from '@/lib/chores';
-import { canRate, formatLongDate, pastCleanings, upcomingCleanings } from '@/lib/cleaning';
+import { canRate, formatLongDate, pastCleanings, plannedCleanings, upcomingCleanings } from '@/lib/cleaning';
 import { useBalanceLabel, useExpenses } from '@/lib/expenses';
 import { formatTime, shortAddress } from '@/lib/format';
 import { useHome, useHomeState } from '@/lib/home';
@@ -33,7 +33,7 @@ export default function MaisonScreen() {
   const toast = useToast();
   const { t, lang } = useI18n();
   const [showWifi, setShowWifi] = useState(false);
-  const { apartment, cleanings, cleaningsToSchedule, contract, roommates } = useHome();
+  const { apartment, cleanings, cleaningsToSchedule, contract, plannedCleanings: plannedDates, roommates } = useHome();
   const { refresh } = useHomeState();
   const { reload: reloadExpenses } = useExpenses();
   const { reload: reloadChores } = useChores();
@@ -62,12 +62,15 @@ export default function MaisonScreen() {
   const fullAddress = [apartment.address, apartment.complement].filter(Boolean).join(', ');
   const next = upcomingCleanings(cleanings)[0];
   const rhythm = contract.cleaningFrequency ? t.apartment.cleaning.frequency[contract.cleaningFrequency] : null;
-  // No dated visit yet but cleanings in the contract: the rhythm and "date à venir", not "Aucun ménage".
+  const planned = plannedCleanings(plannedDates);
+  // No dated visit yet but cleanings in the contract: the usual date ("Vers le…"), or the rhythm and "date à venir".
   const nextLabel = next
     ? [capitalize(formatLongDate(next.date, lang)), next.time && formatTime(next.time, lang)].filter(Boolean).join(' · ')
-    : (cleaningsToSchedule ?? 0) > 0
-      ? capitalize([rhythm, t.apartment.cleaning.dateSoon].filter(Boolean).join(' · '))
-      : (rhythm ?? t.apartment.cleaning.empty);
+    : planned.dates.length && !planned.late
+      ? [t.apartment.cleaning.around(formatLongDate(planned.dates[0], lang)), rhythm?.toLowerCase()].filter(Boolean).join(' · ')
+      : (cleaningsToSchedule ?? 0) > 0
+        ? capitalize([rhythm, t.apartment.cleaning.dateSoon].filter(Boolean).join(' · '))
+        : (rhythm ?? t.apartment.cleaning.empty);
   // Latest visit still inside its 7-day rating window.
   const toRate = pastCleanings(cleanings).find(canRate);
 

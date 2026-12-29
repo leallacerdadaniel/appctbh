@@ -39,6 +39,8 @@ type HomeResponse = {
     cleaning_day: string | null;
     cleaning_frequency: string | null;
     cleaning_time: string | null;
+    /** Usual day of the cleaning, 1 Monday to 6 Saturday (since 034, 2026-12-29): the team's choice, the habit, or a default. */
+    cleaning_weekday?: number | null;
     currency: 'BRL' | 'EUR';
     contract_rent: number | null;
     has_contract: boolean;
@@ -57,7 +59,7 @@ type HomeResponse = {
     building_info?: unknown;
   } | null;
   roommates: string[];
-  /** Who cleans the apartment (app_cleaners, 2026-11-08); phone only when she agreed to share it. */
+  /** Who comes for the next dated cleaning (since 034; before, the apartment's cleaner); phone only when she agreed to share it. */
   cleaner?: { name: string; phone: string | null; photo: string | null } | null;
   cleanings: {
     id: string;
@@ -65,6 +67,10 @@ type HomeResponse = {
     /** Time set for this visit on the website ("10:00:00"); falls back to the contract's usual time. */
     time?: string | null;
     completed: boolean;
+    /** No date set yet: when it would normally fall, from the contract's rhythm (since 034). In the past = overdue. */
+    planned?: string | null;
+    /** Who comes (or came) this time, once the team chose. */
+    cleaner?: string | null;
     feedback_until: string | null;
     feedback: { rating: number; comment: string } | null;
   }[];
@@ -128,9 +134,11 @@ export type Home = {
     hasDocument: boolean;
     /** How often the cleaner comes, from the site's rental ("mensal", "quinzenal", "semanal"); null when unknown. */
     cleaningFrequency: CleaningFrequency | null;
+    /** Usual day of the cleaning, 1 Monday to 6 Saturday; missing in offline copies from before 2026-12-29. */
+    cleaningWeekday?: number | null;
   };
   roommates: Person[];
-  /** The professional who cleans the apartment, when the team filled it in. */
+  /** Who comes for the next cleaning with a date, once the team chose (it changes from one visit to the next). */
   cleaner: { name: string; phone: string | null; photoUrl: string | null } | null;
   /** Cleanings with a date, oldest first. */
   cleanings: CleaningVisit[];
@@ -139,6 +147,11 @@ export type Home = {
    * on 2026-11-27, 161 of the 164 cleanings of 2027/1 in production had none).
    */
   cleaningsToSchedule: number;
+  /**
+   * When the cleanings without a date would normally fall (2026-12-29), oldest first. Approximate: the team confirms the
+   * day. A date before today means nobody set it in time. Missing in older offline copies.
+   */
+  plannedCleanings?: string[];
   /** Monthly rent status only (amounts never reach the app), oldest month first. */
   payments: { month: string; paid: boolean }[];
   deposit: Deposit | null;
@@ -195,6 +208,7 @@ function toHome(r: HomeResponse): Home {
       currency: r.rental.currency,
       hasDocument: r.rental.has_contract,
       cleaningFrequency: cleaningFrequency(r.rental.cleaning_frequency),
+      cleaningWeekday: r.rental.cleaning_weekday ?? null,
     },
     roommates: r.roommates.map(person),
     cleaner: r.cleaner?.name ? { name: r.cleaner.name.trim(), phone: r.cleaner.phone, photoUrl: r.cleaner.photo } : null,
@@ -205,10 +219,12 @@ function toHome(r: HomeResponse): Home {
         date: c.date,
         time: (c.time ?? r.rental.cleaning_time)?.slice(0, 5) ?? '',
         status: c.completed ? 'done' : 'scheduled',
+        cleaner: c.cleaner?.trim() || null,
         feedbackUntil: c.feedback_until ?? undefined,
         feedback: c.feedback,
       })),
     cleaningsToSchedule: r.cleanings.filter((c) => !c.date && !c.completed).length,
+    plannedCleanings: r.cleanings.flatMap((c) => (!c.date && !c.completed && c.planned ? [c.planned] : [])).sort(),
     payments: r.payments ?? [],
     deposit: r.deposit
       ? {

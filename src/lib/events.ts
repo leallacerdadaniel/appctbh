@@ -61,6 +61,8 @@ export const byDateTime = (a: CalendarEvent, b: CalendarEvent) =>
 
 export type StudentDates = {
   cleanings: CleaningVisit[];
+  /** Usual dates of the cleanings the team hasn't confirmed yet (Agenda only). */
+  plannedCleanings?: string[];
   /** Filled in on the site. No arrival event without it: the contract start is not the arrival. */
   arrival: StudentDate | null;
   departure: StudentDate | null;
@@ -92,6 +94,15 @@ export function buildEvents(years: number[], student: StudentDates): CalendarEve
       kind: 'cleaning',
       title: { fr: 'Ménage', en: 'Cleaning' },
       time: c.time || undefined,
+    });
+  }
+
+  for (const date of student.plannedCleanings ?? []) {
+    events.push({
+      id: `p-${date}`,
+      date,
+      kind: 'cleaning',
+      title: { fr: 'Ménage prévu (date à confirmer)', en: 'Planned cleaning (date to confirm)' },
     });
   }
 
