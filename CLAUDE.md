@@ -341,9 +341,12 @@ próprio artefato).
   o Accueil e os lembretes só com as faxinas marcadas. 034 no dev. **Na produção desde 29/12/2026, com o ok
   do Daniel:** `supabase/producao/010_faxinas_previstas.sql` (pelo CLI; nenhuma linha de faxina ou contrato mudou, conferido
   por impressão digital) e a `app-assistant` (também no dev; testada lá com perguntas em FR e EN: diz o que está marcado e
-  o que é aproximado). **Falta:** o site (branch `faxinas/previstas`: dia por
-  contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina da ficha só puxa do contrato), que o Daniel publica, e
-  a atualização do app (EAS Update, a combinar por causa da revisão da Apple). Conta em 29/12 na produção: 39 contratos com
+  o que é aproximado). **App: primeira atualização pelo ar em
+  29/12/2026, 19h08** (EAS Update, canal `production`, grupo `9a1fce9d-de50-4560-ab7e-9466fda15e5b`, commit `f69453d`, igual à
+  `main` do PR #13; o Daniel escolheu enviar antes da aprovação da Apple), com as regras do prédio de 17/12 junto; para
+  voltar ao que veio no build, `npx eas-cli@latest update:roll-back-to-embedded --channel production --runtime-version 1.0.0`.
+  **Falta:** o site (branch `faxinas/previstas`: dia por contrato, "prevista … · usar" e faxineira em Faxinas; bloco Faxina
+  da ficha só puxa do contrato), que o Daniel publica. Conta em 29/12 na produção: 39 contratos com
   ritmo, 246 faxinas sem dia, 233 com data prevista (as outras cairiam depois do fim do contrato).
 - **Admin v2 do site** (26–27/11/2026, protótipo aprovado em https://claude.ai/artifact/R1JMwCP3bKm8CxavZz9KbE): relatório
   no estilo Power BI em `src/components/admin/v2/` do site (menu com os 68 itens antigos em grupos, ⌘K, gráficos, cores
