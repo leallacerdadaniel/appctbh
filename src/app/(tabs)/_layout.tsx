@@ -1,11 +1,12 @@
-import { router, Tabs, useIsFocused, type Href } from 'expo-router';
-import { useEffect, type ReactNode } from 'react';
+import { Tabs, useIsFocused } from 'expo-router';
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { TabBar } from '@/components/tab-bar';
 import { TourOverlay } from '@/components/tour-overlay';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
+import { useFirstRunScreens } from '@/lib/first-run';
 import { useHome } from '@/lib/home';
 import { useLanguageIntro } from '@/lib/language-intro';
 import { usePermissionsIntro } from '@/lib/permissions-intro';
@@ -22,14 +23,7 @@ export default function TabLayout() {
   const rulesNeeded = useRulesIntro(student.email);
   // Then, once per phone, notifications and location (owner, 2026-11-27); the tour waits for both.
   const permissionsNeeded = usePermissionsIntro(student.email);
-  useEffect(() => {
-    if (languageNeeded === null || languageNeeded) {
-      if (languageNeeded) router.push('/language-intro' as Href);
-      return;
-    }
-    if (rulesNeeded) router.push('/rules-intro' as Href);
-    else if (rulesNeeded === false && permissionsNeeded) router.push('/permissions-intro' as Href);
-  }, [languageNeeded, rulesNeeded, permissionsNeeded]);
+  useFirstRunScreens({ language: languageNeeded, rules: rulesNeeded, permissions: permissionsNeeded });
 
   return (
     <TourProvider email={student.email}>

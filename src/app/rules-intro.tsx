@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -148,6 +148,15 @@ function HoldToSign({ label, a11y, onDone }: { label: string; a11y: string; onDo
   const progress = useSharedValue(0);
   const reduceMotion = useReducedMotion();
   const fill = useAnimatedStyle(() => ({ width: `${progress.get() * 100}%` }));
+  // Signed when the finger lifts, not under it: a button that leaves the screen while it is still pressed makes the
+  // app ignore the next tap ("Entrer" had to be tapped twice, 2026-12-29).
+  const pressed = useRef(false);
+  const full = useRef(false);
+  function onFull() {
+    if (!pressed.current) return onDone();
+    full.current = true;
+    tapFeedback();
+  }
 
   return (
     <Pressable
@@ -158,14 +167,17 @@ function HoldToSign({ label, a11y, onDone }: { label: string; a11y: string; onDo
       onAccessibilityAction={() => onDone()}
       onPressIn={() => {
         tapFeedback();
+        pressed.current = true;
         progress.set(
           withTiming(1, { duration: reduceMotion ? 300 : HOLD_MS, easing: Easing.linear }, (finished) => {
-            if (finished) scheduleOnRN(onDone);
+            if (finished) scheduleOnRN(onFull);
           }),
         );
       }}
       onPressOut={() => {
-        if (progress.get() < 1) {
+        pressed.current = false;
+        if (full.current) onDone();
+        else if (progress.get() < 1) {
           cancelAnimation(progress);
           progress.set(withTiming(0, { duration: 200 }));
         }

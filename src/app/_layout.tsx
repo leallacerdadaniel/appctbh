@@ -157,7 +157,16 @@ function RootStack() {
           {/* Mandatory until signed: no swipe to close. */}
           <Stack.Screen name="rules-intro" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
           {/* Once per phone, first of all: the app's language, a small sheet over Accueil (before the rules and the tour). */}
-          <Stack.Screen name="language-intro" options={{ presentation: 'transparentModal', gestureEnabled: false, animation: 'fade' }} />
+          <Stack.Screen
+            name="language-intro"
+            // Without its own background: `contentStyle` above would hide Accueil behind the sheet.
+            options={{
+              presentation: 'transparentModal',
+              gestureEnabled: false,
+              animation: 'fade',
+              contentStyle: { backgroundColor: 'transparent' },
+            }}
+          />
           {/* Once, right after the rules: notifications and location, explained before the system asks. */}
           <Stack.Screen name="permissions-intro" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
           <Stack.Screen name="requests/index" options={{ animation: 'slide_from_right' }} />

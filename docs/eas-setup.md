@@ -146,6 +146,10 @@ npx eas-cli@latest update --channel preview --environment preview --message "Cor
 npx eas-cli@latest update --channel production --environment production --message "Corrige X"
 ```
 
+Primeira atualização enviada em 29/12/2026 (`production`, iPhone e Android). Antes de enviar, gerar com `npx expo export
+--platform ios --platform android --output-dir dist --clear` (o cache do Metro guarda o endereço da API), conferir o endereço
+no pacote e enviar com `--input-dir dist --skip-bundler`.
+
 Só chega a builds com a mesma `version` (política `appVersion`). Mudou algo nativo (plugin, permissão, pacote
 com código nativo, ícone): subir `version` no `app.json` e fazer build novo.
 
