@@ -1,4 +1,4 @@
-import { AppApiError, assistantApi, communityApi, houseApi } from '@/lib/app-api';
+import { AppApiError, appApi, assistantApi, communityApi, houseApi, isTestAccount, requestsApi, setTestBackend } from '@/lib/app-api';
 
 /** The API client is the first of the three barriers against links: nothing may leave the phone. */
 const fetchMock = jest.fn();
@@ -64,5 +64,34 @@ describe('a request', () => {
   it('says "network" when the phone is offline', async () => {
     fetchMock.mockRejectedValue(new TypeError('Network request failed'));
     expect(await code(communityApi('wall', { token: 't' }))).toBe('network');
+  });
+});
+
+describe('a test account (@appctbh.test, the store demo)', () => {
+  const TEST = 'https://gxhvhacqemdwwebsftcd.supabase.co/functions/v1';
+  afterEach(() => setTestBackend(false));
+
+  it('is recognised by its reserved domain only', () => {
+    expect(isTestAccount(' Demo@AppCtbh.test ')).toBe(true);
+    expect(isTestAccount('lea@gmail.com')).toBe(false);
+    expect(isTestAccount('demo@appctbh.test.com')).toBe(false);
+  });
+
+  it('sends every function to the test project, then back to the build’s own', async () => {
+    fetchMock.mockResolvedValue(answer(200, {}));
+    setTestBackend(true);
+    await appApi('home', { token: 't' });
+    await houseApi('chores', { token: 't' });
+    await requestsApi('list', { token: 't' });
+    await communityApi('wall', { token: 't' });
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      `${TEST}/app-api/home`,
+      `${TEST}/app-house/chores`,
+      `${TEST}/app-requests/list`,
+      `${TEST}/app-community/wall`,
+    ]);
+    setTestBackend(false);
+    await appApi('home', { token: 't' });
+    expect(fetchMock.mock.calls[4][0]).not.toContain('gxhvhacqemdwwebsftcd');
   });
 });

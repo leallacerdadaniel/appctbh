@@ -43,7 +43,7 @@ próprio artefato).
 | 4 (parte) | Painel: preços dos extras e 11 telas do "App do aluno" | **No ar no site desde 13/11/2026** (`main` do site no commit `db965fd0`, publicada pelo Lovable); as 13 telas conferidas no ar com o login da equipe, sem gravar nada |
 | Revisões V2 | Segurança, design e tour, lojas | **Feito no desenvolvimento (09/11/2026, noite)**: 021 (limites atômicos, grants, exclusão numa transação), as 9 funções republicadas, tour refeito, ajustes de UX, `app.json`/`eas.json`, abertura animada; resumo em `docs/v2-app-chez-toi.html` |
 | 9 (parte) | Push | **Servidor pronto no desenvolvimento (09/11/2026)**: 022 + função `app-push` + `src/lib/push.ts`; chega ao celular só com build nativo, chave APNs e Firebase (`docs/eas-setup.md`) |
-| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: falta conta Apple/Google, `eas init` e o primeiro build) |
+| 4 (resto), 9 (resto), 10, 12, 13, 16 a 18 | Ficha do morador e do apartamento, lembretes, chegada, emergência, línguas, lojas | Não iniciadas ou em parte (lojas: .aab Android 1.0.0 (4) pronto no EAS em 17/12/2026, com a produção, push pelo Firebase `chez-toi-bh-app-69e21` e a conta de demonstração; em 18/12/2026 o teste interno da Play está no ar com esse .aab, a ficha da loja em FR/EN/PT e a **produção enviada para revisão do Google** (todos os países, com o ok do Daniel; entra na loja sozinha quando aprovada), ver `docs/google-play.md`; Apple: a conta da Chez Toi segue em análise, então em 28/12/2026 o app do iPhone foi montado **provisoriamente na conta da Coutinho Lacerda** (decisão do Daniel; App Transfer para a Chez Toi depois): "CHEZ TOI BH App", `ascAppId` 6853252191, build 1.0.0 (2), ficha em FR/EN/PT, privacidade, idade 13+, 174 países sem a China continental, trader da UE declarado; **enviado para a revisão da Apple em 28/12/2026 às 17h28**, com o ok do Daniel (entra na loja sozinho quando aprovado); ver `docs/app-store.md`) |
 
 ## Onde mora cada coisa (08/11/2026)
 
@@ -136,9 +136,9 @@ próprio artefato).
   de ponta a ponta no dev, só login certo do aluno de teste). O GitHub roda tipos, lint e testes a cada push
   (`.github/workflows/ci.yml`). Charlotte: `node scripts/assistant/build.mjs` regenera a base a partir dos textos do
   app e para se algo sumir; depois publicar `index.ts` e `knowledge.ts` juntos.
-- Segredos que faltam no `appctbh` (o dev): para e-mail, `RESEND_API_KEY` + `RESEND_FROM`; e a `ANTHROPIC_API_KEY` do dev
-  passou a ser recusada em 27/11/2026 ("invalid x-api-key" no log da `app-community`): no dev a IA não modera (tudo fica
-  `pending`) nem responde até entrar uma chave nova (na produção os três estão desde 13/11/2026 e funcionam). Sem e-mail, o "esqueci a senha" vira pedido na tela Acesso ao app do painel. Se a IA falhar ou faltar a chave, o que o
+- Segredos que faltam no `appctbh` (o dev): para e-mail, `RESEND_API_KEY` + `RESEND_FROM` (na produção estão desde
+  13/11/2026). A `ANTHROPIC_API_KEY` do dev foi recusada de 27/11 a 28/12/2026; o Daniel pôs uma nova em 28/12/2026 e a
+  Charlotte voltou a responder na conta de demonstração (testado). Posts feitos no dev nesse intervalo ficaram `pending`. Sem e-mail, o "esqueci a senha" vira pedido na tela Acesso ao app do painel. Se a IA falhar ou faltar a chave, o que o
   aluno publica fica `pending` (fora do ar) até a equipe decidir. A Charlotte só relê respostas que ela assinou (`signature`).
 - Primeiro acesso (09/11/2026, decisão do Daniel: nascimento + passaporte): `src/app/first-access.tsx` (3 passos:
   quem é você, seus dados da ficha, senha) e as rotas `first-access-verify` e `first-access-complete` da `app-api`.
@@ -526,13 +526,21 @@ próprio artefato).
   do painel foi para a `main` em 13/11/2026.
   A Charlotte pede ciência do uso da IA (Anthropic) antes da primeira pergunta e tem "Signaler cette réponse".
   Contas (09/11/2026): o site oficial é `housing.cheztoibh.com.br` (links de privacidade, exclusão e indicação apontam para lá).
-  Apple: D-U-N-S obtido, inscrição como organização enviada pelo Apple ID da Chez Toi, em análise. Google Play: conta
+  Apple: D-U-N-S obtido, inscrição como organização enviada pelo Apple ID da Chez Toi, em análise (ainda em 28/12/2026;
+  por isso o app do iPhone saiu na conta da Coutinho Lacerda, Team `C9MQDY65H8`, guia em `docs/app-store.md`). Google Play: conta
   da organização CHEZ TOI BH criada na conta Google da Chez Toi (não na pessoal do Daniel); comerciante declarado e documento
-  enviado (09/11/2026, em análise); falta a verificação dos telefones.
+  enviado (09/11/2026, em análise); em 17/12/2026 o Daniel avisou que a conta da Play está toda certa (a da Apple
+  continua em análise). Guia do teste interno e da ficha da loja: `docs/google-play.md`.
   Expo/EAS (09/11/2026): projeto `@chez-toi-bh/chez-toi-bh` (organização `chez-toi-bh`, logado como `cheztoibh`), ID no
   `app.json` (`extra.eas.projectId`), `expo-updates` com canais `development`/`preview`/`production`, variável
-  `EXPO_PUBLIC_APP_API_URL` no EAS nos três ambientes (por enquanto o `appctbh`). Identificador do app decidido:
-  `br.cheztoibh.app` (não muda depois do primeiro envio). Cuidado: `eas init` e `eas update:configure` reescrevem o
+  `EXPO_PUBLIC_APP_API_URL` no EAS: **development no `appctbh`; preview e production na produção**
+  (`miucfiiporxhvvbefonh`, desde 17/12/2026, com o ok do Daniel; são duas variáveis com o mesmo nome, uma por grupo de
+  ambientes: `env:set` numa delas não mexe na outra). Identificador do app decidido:
+  `br.cheztoibh.app` (não muda depois do primeiro envio). **Contas de teste em qualquer build** (17/12/2026, decisão do
+  Daniel): todo e-mail `@appctbh.test` entra no `appctbh`, mesmo no build da loja (`isTestAccount`/`setTestBackend` em
+  `src/lib/app-api.ts`, guardado na sessão em `src/lib/auth.tsx`). A conta de demonstração das lojas é
+  `demo@appctbh.test` (Camille, quarta moradora do apê de teste; senha `TEST_DEMO_PASSWORD` no `.env.local`); nunca criar
+  estadia de mentira na produção. Cuidado: `eas init` e `eas update:configure` reescrevem o
   `app.json` inteiro com a configuração calculada (duplicam o manifesto de privacidade); conferir o diff e manter só a
   mudança pretendida. O Metro precisa rodar fora do sandbox (terminal do usuário) para assinar o manifesto do Expo Go. O site foi verificado (09/11/2026): domínio `cheztoibh.com.br` no Search Console da conta Google da
   Chez Toi, por um TXT `google-site-verification` na raiz do DNS (HostGator, dns3/dns4). Não apagar esse TXT.
